@@ -26,14 +26,14 @@
 
 \title{Sums of angles between lines in higher dimensions}
 \author{Shrish Premkrishna}
-\date{December 2026}
+\date{December 2026. Version 2}
 \subjclass[2020]{Primary 52C35; Secondary 52A40, 42C15, 31C20}
 \keywords{Fejes T\'oth, sum of angles, lines through the origin, tight frame, isotropic measure, energy, formal proof}
 \thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
 
 \begin{document}
 \begin{abstract}
-Fejes T\'oth conjectured in 1959 for $\R^3$, and others later for $\R^d$, that the sum of the angles between $N$ lines through the origin is largest when the lines are spread evenly over the axes of an orthonormal basis. In terms of measures, the mean angle between two independent random lines in $\R^d$ should be at most $\frac\pi2(1-\frac1d)$. We prove this bound for all probability measures if $d\le24$, and for all isotropic measures in every dimension. The first result is the conjecture in $\R^d$ for all $N$ divisible by $d$ in these dimensions. The second one contains all unit-norm tight frames. Moreover, for every exponent $p\ge\frac76$, every $d$ and every probability measure, the mean $p$-th power of the angle is at most $(\frac\pi2)^p(1-\frac1d)$, with equality only for the uniform measure on an orthonormal basis. For $p=1$ and arbitrary measures in every dimension we get the conjectured bound with $0.9476/d$ in place of $1/d$. The general conjecture remains open. The proofs are inductions on the dimension, based on inequalities for three lines that are checked by computer. All of this has been formally verified in Lean, including the computations.
+Fejes T\'oth conjectured in 1959 for $\R^3$, and others later for $\R^d$, that the sum of the angles between $N$ lines through the origin is largest when the lines are spread evenly over the axes of an orthonormal basis. In terms of measures, the mean angle between two independent random lines in $\R^d$ should be at most $\frac\pi2(1-\frac1d)$. We prove this bound for all probability measures if $d\le24$, and for all isotropic measures in every dimension. The first result is the conjecture in $\R^d$ for all $N$ divisible by $d$ in these dimensions. The second one contains all unit-norm tight frames. Moreover, for every exponent $p\ge\frac76$, every $d$ and every probability measure, the mean $p$-th power of the angle is at most $(\frac\pi2)^p(1-\frac1d)$, with equality only for the uniform measure on an orthonormal basis. For $p=1$ and arbitrary measures in every dimension we get the conjectured bound with $0.9476/d$ in place of $1/d$. For at most $2d$ lines in $\R^d$, for every $d$, the conjecture itself follows from an inequality of Chen, Hu and Xu by averaging over all directions, and we give a second proof, without a computer. The general conjecture remains open. Our proofs are inductions, based on inequalities for three lines. Except for the case of at most $2d$ lines, these are checked by computer. All results have been formally verified in Lean, including the computations.
 \end{abstract}
 \maketitle
 
@@ -43,7 +43,7 @@ For unit vectors $x,y\in\R^d$ let
 \[
  \theta(x,y)=\arccos\abs{\ip xy}\in[0,\tfrac\pi2]
 \]
-be the angle between the lines that they span. In 1959, L.\ Fejes T\'oth \cite{FT} asked for the largest sum of the angles between $N$ lines in $\R^3$. He conjectured that it is attained by the axes of an orthonormal basis, each repeated as evenly as possible, and proved this for $N\le6$. Petrov \cite{Petrov} stated the conjecture for every dimension, see also \cite{FVZ,BM}. For $d\mid N$ the conjectured bound is
+be the angle between the lines that they span. In 1959, L.\ Fejes T\'oth \cite{FT} asked for the largest sum of the angles between $N$ lines in $\R^3$, conjectured that it is attained by the axes of an orthonormal basis, each repeated as evenly as possible, and proved this for $N\le6$. Petrov \cite{Petrov} stated the conjecture for every dimension, see also \cite{FVZ,BM}. For $d\mid N$ the conjectured bound is
 \begin{equation}\label{eq:conj}
  \sum_{i,j=1}^N\theta(x_i,x_j)\le\frac\pi2\Bigl(N^2-\frac{N^2}d\Bigr),
 \end{equation}
@@ -54,13 +54,15 @@ where the sum is over ordered pairs. If \eqref{eq:conj} holds for all $N$ divisi
 and conversely, see Bilyk and Matzke~\cite{BM}. An orthonormal basis with equal weights attains equality. For $p=1$ it is not the only one: in the plane of two basis vectors one may replace half of the mass by a rotated copy.
 
 \subsection*{Known results}
-The case $d=2$ is due to Fodor, V\'igh and Zarn\'ocz \cite{FVZ} and, with several proofs, to Bilyk and Matzke \cite{BM}. The bound \eqref{eq:cont} was known for $d\le3$ only. For $d=3$ the case $N=7$ was settled by Ben-Av, Chen, Goldberger and Okoudjou~\cite{BCGO}, and a proof for all $N$, together with \eqref{eq:cont} and all cases of equality, was given by Chen, Hu and Xu \cite{CHX}, with a formalization in Lean. For $N=d+1$ and $N=d+2$ in every dimension, proofs have been posted in \cite{Pelteshki,Pazienza}, which we have not checked. On December 22 and 23, 2026 (UTC), Stone \cite{Stone} posted proofs, which we have not checked either, for $N=d+1$ and $N=d+2$ with the cases of equality, for seven lines in $\R^4$, and for all $N$, $d$ and weights if every line has at most two nonzero coordinates in one common orthonormal basis, as well as a reduction of $N=d+k$ for each fixed $k$ to finitely many dimensions, and explicit exponents below $2$ for the powers of the angle considered next. For $d\ge4$ and general $\mu$ the best bound that we know of is
+The case $d=2$ is due to Fodor, V\'igh and Zarn\'ocz \cite{FVZ} and, with several proofs, to Bilyk and Matzke \cite{BM}. The bound \eqref{eq:cont} was known for $d\le3$ only. For $d=3$ the case $N=7$ was settled by Ben-Av, Chen, Goldberger and Okoudjou~\cite{BCGO}, and a proof for all $N$, together with \eqref{eq:cont} and all cases of equality, was given by Chen, Hu and Xu \cite{CHX}, with a formalization in Lean. Eriksson \cite{Eriksson} deposited another proof for $d=3$ and $N\le9$ on December 22, 2026, which we have not checked. For $N=d+1$ and $N=d+2$ in every dimension, proofs were written by two teams \cite{Pelteshki,Pazienza} at a hackathon on September 26, 2026. We have not checked them. On December 22 and 23, 2026 (UTC), Stone \cite{Stone} posted proofs, which we have not checked either, for $N=d+1$ and $N=d+2$ with the cases of equality, for seven lines in $\R^4$, and for all $N$, $d$ and weights if every line has at most two nonzero coordinates in one common orthonormal basis, as well as a reduction of $N=d+k$ for each fixed $k$ to finitely many dimensions, and explicit exponents below $2$ for the powers of the angle considered next. For $d\ge4$ and general $\mu$ the best bound that we know of is
 \[
  \E\,\theta(X,Y)\le\frac\pi2-\frac{69}{50\,d}
 \]
-by Bilyk and Matzke \cite{BM}. In the form of Corollary~\ref{cor:all} below its constant is $\frac{69}{25\pi}=0.8785$. For $d=3$, Gorbachev and Lepetkov \cite{GL} have the constant $0.9311$, and they show that their method does not give~$1$.
+by Bilyk and Matzke \cite{BM}. In the form of Corollary~\ref{cor:all} below its constant is $\frac{69}{25\pi}=0.8785$. For $d=3$, Gorbachev and Lepetkov \cite{GL} have the constant $0.9311$, and show that the method used there does not give~$1$.
 
-Lim and McCann \cite{LM1,LM2} put the conjecture in a family. They ask for which $p$ the mean of $\theta^p$ is maximized by the uniform measure on an orthonormal basis. If this holds for one $p$, then it holds with uniqueness for all larger ones, and so for every $d$ there is a threshold. It is less than~$2$ by \cite{LM2} and its appendix by Bilyk, Glazyrin, Matzke, Park and Vlasiuk. The conjecture \eqref{eq:cont} says that it is~$1$. Duncan \cite{Duncan} proved that in every dimension $d\ge3$ it is at most $1.590$, with smaller values in low dimensions, also for complex and quaternionic lines and for the Cayley plane.
+Lim and McCann \cite{LM1,LM2} put the conjecture in a family. The question is for which $p$ the mean of $\theta^p$ is maximized by the uniform measure on an orthonormal basis. If this holds for one $p$, then it holds with uniqueness for all larger ones, and so for every $d$ there is a threshold. It is less than~$2$ by \cite{LM2} and its appendix by Bilyk, Glazyrin, Matzke, Park and Vlasiuk. The conjecture \eqref{eq:cont} says that it is~$1$. Duncan \cite{Duncan} proved that in every dimension $d\ge3$ it is at most $1.590$, with smaller values in low dimensions, also for complex and quaternionic lines and for the Cayley plane.
+
+Glazyrin and Park \cite{GP} proved that the sum of the \emph{cosines} of the angles between $N$ lines in $\R^d$, over unordered pairs, is at least $N-d$. This is sharp for $d\le N\le2d$.
 
 \subsection*{Results}
 Write
@@ -114,8 +116,23 @@ Let $1\le d\le24$. Then \eqref{eq:cont} holds for every probability measure on $
 
 If $d\mid N$, then this is the conjecture in $\R^d$ for these $N$, as evenly repeated bases attain equality. It is new for $4\le d\le24$, as far as we know. It also implies that for these $d$ and all $p>1$ only the measures in Theorem~\ref{thm:power} maximize the mean of~$\theta^p$, by \cite{LM2} or by the proof of Theorem~\ref{thm:power} with $\eta^p\le\eta$. For $d\nmid N$ the bound \eqref{eq:conj} is not sharp. So this theorem does not settle the conjecture if $N>d$ and $d\nmid N$.
 
+\subsection*{At most $2d$ lines}
+For $N\le2d$ the conjecture is true in every dimension. This follows from the work of Chen, Hu and Xu \cite{CHX}: for $d=3$ an inequality is proved there for every direction and every integer $k\ge0$, and averaged over all directions. For $k=1$ the proof of the inequality does not use the dimension, and the average over the directions in $\R^d$ is the following bound. We give the details in Section~\ref{sec:chx}.
+
+\begin{theorem}\label{thm:many}
+Let $x_1,\dots,x_N$ be unit vectors in $\R^d$, $d\ge1$. Then
+\[
+ \sum_{i<j}K(x_i,x_j)\ge N-d .
+\]
+If $N\le2d$, then $\sum_{i<j}\theta(x_i,x_j)$ is at most the value for the repeated basis $e_1,\dots,e_d,e_1,\dots,e_{N-d}$, or $e_1,\dots,e_N$ if $N\le d$. For $d\le N\le2d$ this value is $\frac\pi2\bigl(\binom N2-(N-d)\bigr)$.
+\end{theorem}
+
+The first bound implies the one of Glazyrin and Park, since $\frac2\pi\arcsin s\le s$ for $0\le s\le1$. For $N>2d$ it is still true, but smaller than what is conjectured. The cases $N=d+1$ and $N=d+2$ are in \cite{Pelteshki,Pazienza,Stone}, and $(d,N)=(4,7)$ is in~\cite{Stone}. For each fixed $k\ge3$, Stone also reduced the cases $N=d+k$ with $d\ge k$, which are the cases $N\le2d$ of excess $k$, to finitely many dimensions~\cite{Stone}. Theorem~\ref{thm:many} covers all of them. For the other $N$ with $d+3\le N\le2d$ and $d\ge4$ we have not found a proof in the literature, apart from $N=2d\le48$ in the first version of this paper. As a goal the statement is older: the first bound, with the rank of $x_1,\dots,x_N$ in place of $d$, is proposed as a next step in~\cite{Pelteshki}, with the remark that it is the conjecture for $d<N\le2d$, and in~\cite{Pazienza} the case $N\le2d$ is reduced to a statement about the graph of the pairs that are not perpendicular, which is left open. In Section~\ref{sec:many} we give a second proof of Theorem~\ref{thm:many}, by induction, which does not use the inequality of~\cite{CHX}. The repeated basis is not the only maximizer: three lines in a plane at angles of $60^\circ$ have the same sum as three axes $e_1,e_2,e_1$.
+
+This is the second version of this paper. Theorem~\ref{thm:many} and Section~\ref{sec:many} are new.
+
 \subsection*{The method}
-Chen, Hu and Xu \cite{CHX} average an inequality over all directions and project along each of them. Duncan \cite{Duncan} uses a third point of the configuration. We project along the lines of the configuration and use the result as an induction on the dimension. The projections of the other lines get weights, and the bound in dimension $d-1$ is applied to them. What is needed for this is one inequality for three lines, Proposition~\ref{prop:three}. It does not contain~$d$, because three lines span at most three dimensions. For three-point bounds see Bachoc and Vallentin~\cite{BV}. The three-line inequality is an equality for all planar triples and for all triples with a line perpendicular to the other two. We prove it by a computation with exact integers on $6290$ boxes. For Theorem~\ref{thm:low} the inequality for three lines depends on~$d$. But it depends on a parameter in an affine way, and so it suffices to check it at the two ends.
+Chen, Hu and Xu \cite{CHX} average an inequality over all directions and project along each of them. Duncan \cite{Duncan} uses a third point of the configuration. We project along the lines of the configuration and use the result as an induction on the dimension. The projections of the other lines get weights, and the bound in dimension $d-1$ is applied to them. What is needed for this is one inequality for three lines, Proposition~\ref{prop:three}. It does not contain~$d$, because three lines span at most three dimensions. For three-point bounds see Bachoc and Vallentin~\cite{BV}. The three-line inequality is an equality for all planar triples and for all triples with a line perpendicular to the other two. We prove it by a computation with exact integers on $6290$ boxes. For Theorem~\ref{thm:low} the inequality for three lines depends on~$d$. But it depends on a parameter in an affine way, and so it suffices to check it at the two ends. The second proof of Theorem~\ref{thm:many} is an induction on the number of lines. The inequality for three lines in it is proved without a computer.
 
 \section{Consequences of Theorem~\ref{thm:mixed}}
 
@@ -190,7 +207,7 @@ For all unit vectors $x,y,z$,
  H_x(y,z)+H_y(z,x)+H_z(x,y)\le J(K(y,z))+J(K(z,x))+J(K(x,y)).
 \]
 \end{proposition}
-This is proved by computer in Section~\ref{sec:computer}. The rest of the proof is by hand.
+This is proved by computer in Section~\ref{sec:computer}. The rest of the proof does not use a computer.
 
 \subsection{Positivity}
 \begin{lemma}\label{lem:pos}
@@ -335,7 +352,7 @@ for all real $c_j$ that vanish if $x_j=\pm x_i$, by~\eqref{eq:trace} in $x_i^\pe
 \section{The inequalities for three lines}\label{sec:computer}
 
 \subsection{Where it is sharp}
-We first consider Proposition~\ref{prop:three}. Let $Z$ be the right side minus the left side. Let $a=K(y,z)$, $b=K(x,z)$, $c=K(x,y)$. The following is checked by hand.
+We first consider Proposition~\ref{prop:three}. Let $Z$ be the right side minus the left side. Let $a=K(y,z)$, $b=K(x,z)$, $c=K(x,y)$. The following is checked directly.
 \begin{enumerate}
 \item If the three lines lie in a plane, then $Z=0$. In this case
 $H_x(y,z)=J(a)+\frac35D(a)-\frac3{10}(D(b)+D(c))$, and the sum over the three lines is $J(a)+J(b)+J(c)$.
@@ -354,6 +371,153 @@ All $13$ cases end with accepted boxes, $6290$ in total. The smallest boxes come
 
 \subsection{The two other inequalities}
 The inequalities of Proposition~\ref{prop:ends} are sharp in the same places, and the same charts and the same arithmetic prove them. For $G^0$ there are $6432$ boxes, for $G^1$ there are $5518$, and the smallest boxes come from $25$ and $38$ halvings.
+
+\section{At most \texorpdfstring{$2d$}{2d} lines}\label{sec:many}
+
+In this section we prove Theorem~\ref{thm:many}. For $N\le d$ the first bound is trivial. For $d\le N\le2d$ the number $N-d$ is the number of pairs of equal lines in the repeated basis, and all other pairs are perpendicular. As $\sum_{i<j}\theta(x_i,x_j)=\frac\pi2\bigl(\binom N2-\sum_{i<j}K(x_i,x_j)\bigr)$, the statement about angles follows from
+\begin{equation}\label{eq:many}
+ \sum_{i<j}K(x_i,x_j)\ge N-d .
+\end{equation}
+
+\subsection{The proof from the inequality of Chen, Hu and Xu}\label{sec:chx}
+Let $N\ge2$ and $u\in\R^d$, and choose the signs of the $x_i$ such that $a_i=\ip u{x_i}\ge0$. For $i\ne j$ let $c_{ij}=\max(\ip{x_i}{x_j},0)$ and
+\[
+ H_{ij}=\min_{b,b'\ge0}\bigl((a_i-b)^2+(a_j-b')^2+2c_{ij}bb'\bigr).
+\]
+In \cite{CHX} it is shown for $d=3$ that $k\sum_ia_i^2-\sum_{i<j}H_{ij}\le\binom{k+1}2\norm u^2$ for every integer $k\ge0$. For $k=1$ the argument given there does not use the dimension. Let the minimum be attained at $(b_{ij},b_{ji})$, where we may take $b_{ij}\le a_i$, and let $b_i=\min_{j\ne i}b_{ij}$. Then
+\[
+ \sum_{i<j}H_{ij}\ge\sum_i(a_i-b_i)^2+2\sum_{i<j}\ip{x_i}{x_j}b_ib_j=\sum_ia_i^2-\norm u^2+\Bigl\|u-\sum_ib_ix_i\Bigr\|^2 ,
+\]
+and so $\sum_ia_i^2-\sum_{i<j}H_{ij}\le\norm u^2$. Now let $d\ge2$ and let $u$ be uniformly distributed on the unit sphere. Then $\E a_i^2=\frac1d$. The number $H_{ij}$ depends only on the projection of $u$ to a plane that contains $x_i$ and $x_j$, and it is homogeneous of degree~$2$ in it. The direction of this projection is uniform and independent of its length, whose square has mean~$\frac2d$. For a uniform unit vector in this plane the mean of $H_{ij}$ is $\frac12K(x_i,x_j)$, by the averaging lemma of \cite{CHX}. Hence $\E H_{ij}=\frac1dK(x_i,x_j)$, and the expectation of the inequality is \eqref{eq:many}. For $d=1$ all $K(x_i,x_j)$ are~$1$ and \eqref{eq:many} is clear.
+
+This way is shorter than the one that follows. For $k\ge2$ it does not go through in this form in every dimension. The inequality for $k=2$ fails for eight vectors in $\R^5$: let $e_0,\dots,e_4$ be an orthonormal basis and take $e_i$ and $\frac14(\sqrt{15}\,e_i+e_0)$ for $1\le i\le4$, with $u=\frac1{53}\bigl(32e_0+12\sqrt{15}\,(e_1+e_2+e_3+e_4)\bigr)$. The left side then exceeds the right side by $\frac{44}{901}$. If we add the vector $u/\norm u$ to a list and replace $k$ by $k+1$, then both sides grow by $(k+1)\norm u^2$, since the new vector has $H=a_i^2$ with the $i$-th old one. So the inequality fails for every $k\ge2$ in~$\R^5$.
+
+\subsection{Another inequality for three lines}
+The second proof has the same form as the other proofs in this paper, and it is the one that we formalized. For lines $x,y,z$ with $y,z\ne\pm x$ let $K_x(y,z)$ be the value of $K$ for the normalized projections of $y$ and $z$ to~$x^\perp$.
+
+\begin{proposition}\label{prop:T}
+Let $x,y,z$ be unit vectors, no two of them parallel. Then
+\begin{multline*}
+ K_x(y,z)\bigl(1-K(x,y)-K(x,z)\bigr)+K_y(z,x)\bigl(1-K(y,z)-K(y,x)\bigr)\\
+ +K_z(x,y)\bigl(1-K(z,x)-K(z,y)\bigr)\le K(y,z)+K(z,x)+K(x,y).
+\end{multline*}
+\end{proposition}
+
+We first derive the theorem from it.
+
+\begin{proof}[Proof of Theorem~\ref{thm:many}]
+We prove \eqref{eq:many} by induction on $N$, for all $d$ at the same time. For $N\le1$ it is trivial. Let $N\ge2$, $K_{ij}=K(x_i,x_j)$, $R_i=\sum_{j\ne i}K_{ij}$ and $E=\sum_{i<j}K_{ij}$.
+
+If $R_i\ge1$ for some $i$, then we remove $x_i$. By the induction hypothesis $E\ge1+(N-1-d)=N-d$.
+
+Now let all $R_i<1$. Then no two of the lines are equal, and so $d\ge2$. Fix $i$ and project the other $N-1$ lines to $x_i^\perp$, which has dimension $d-1$. Some of the projections may coincide. We apply the induction hypothesis to all $N-1$ projections, and also to the $N-2$ projections that are left when the one of $x_l$ is removed, for each $l\ne i$. We take the first of these inequalities with the weight $1-R_i>0$ and the others with the weights $K_{il}\ge0$. The sum of the weights is~$1$, and a pair $\{j,k\}$ is counted with the weight $1-R_i+\sum_{l\ne i,j,k}K_{il}=1-K_{ij}-K_{ik}$. Hence
+\[
+ \sum_{\substack{j<k\\ j,k\ne i}}K_{x_i}(x_j,x_k)\,(1-K_{ij}-K_{ik})\ge(1-R_i)(N-d)+R_i(N-d-1)=N-d-R_i .
+\]
+We sum this over $i$. On the right we get $N(N-d)-2E$. On the left every triple of lines contributes the left side of Proposition~\ref{prop:T}, and each $K_{jk}$ occurs in $N-2$ triples. So the left side is at most $(N-2)E$, and $NE\ge N(N-d)$.
+\end{proof}
+
+\subsection{Reduction to three numbers}
+In the rest of this section $h=\frac\pi2$. For $\alpha,\beta,\gamma\ge0$ with $\alpha+\beta+\gamma<h$ let
+\[
+ A(\alpha;\beta,\gamma)=\arcsin\frac{\sin\alpha+\sin\beta\sin\gamma}{\cos\beta\cos\gamma}.
+\]
+The argument is less than $1$ because $\cos\beta\cos\gamma-\sin\beta\sin\gamma=\cos(\beta+\gamma)>\cos(h-\alpha)=\sin\alpha$. Hence $0\le A(\alpha;\beta,\gamma)<h$. Let
+\[
+ F(\alpha,\beta,\gamma)=(h-\beta-\gamma)A(\alpha;\beta,\gamma)+(h-\gamma-\alpha)A(\beta;\gamma,\alpha)+(h-\alpha-\beta)A(\gamma;\alpha,\beta).
+\]
+This is symmetric in the three variables, and $F(\sigma,0,0)=h\sigma$.
+
+\begin{lemma}\label{lem:smooth}
+Let $\alpha,\beta,\gamma\ge0$ and $\alpha+\beta+\gamma<h$. Then $F(\alpha,\beta,\gamma)\le F(\alpha,\beta+\gamma,0)$.
+\end{lemma}
+
+If we use the lemma twice, together with the symmetry, then we get
+\begin{equation}\label{eq:F}
+ F(\alpha,\beta,\gamma)\le F(0,\alpha,\beta+\gamma)\le F(0,\alpha+\beta+\gamma,0)=h(\alpha+\beta+\gamma).
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:T} from Lemma~\ref{lem:smooth}]
+Let $a=K(y,z)$, $b=K(z,x)$, $c=K(x,y)$ and $a'=K_x(y,z)$, $b'=K_y(z,x)$, $c'=K_z(x,y)$. All these numbers are in $[0,1]$. The assertion can be written as
+\[
+ (1-a-b-c)(a'+b'+c')\le a(1-a')+b(1-b')+c(1-c'),
+\]
+and it is clear if $a+b+c\ge1$. Let $a+b+c<1$ and $(\alpha,\beta,\gamma)=h\cdot(a,b,c)$. Then $\sin\alpha=\abs{\ip yz}$, and similarly for the others. The inner product of the normalized projections of $y$ and $z$ to $x^\perp$ is
+\[
+ \frac{\ip yz-\ip xy\ip xz}{\sqrt{1-\ip xy^2}\,\sqrt{1-\ip xz^2}},
+\]
+and its absolute value is at most the argument of $\arcsin$ in $A(\alpha;\beta,\gamma)$. Hence $ha'\le A(\alpha;\beta,\gamma)$. As $h-\beta-\gamma>0$ and similarly for the two other pairs, $h^2$ times the left side of the proposition is at most $F(\alpha,\beta,\gamma)$. By \eqref{eq:F} this is at most $h(\alpha+\beta+\gamma)=h^2(a+b+c)$.
+\end{proof}
+
+\subsection{An elementary inequality}
+\begin{lemma}\label{lem:U}
+Let $\alpha\ge0$, $0<t\le\tau$ and $\alpha+2\tau<h$. Then $U(\alpha,\tau,t)\ge0$, where
+\[
+ U(\alpha,\tau,t)=t\cot t\cos\tau+\cos\tau\,\frac{\cos2t+\sin\alpha}{1+\sin\alpha}-(h-2\tau)\cos t-(h-\alpha-\tau)\sin\tau .
+\]
+\end{lemma}
+\begin{proof}
+We have $\tau<\frac\pi4$. The fraction is $1-\frac{1-\cos2t}{1+\sin\alpha}$ and does not decrease with $\alpha$, and neither does the last term. So we may assume $\alpha=0$.
+
+Next we compare $t$ with~$\tau$. The function $t\cot t$ has the derivative $(\frac12\sin2t-t)/\sin^2t\le0$, and so $t\cot t\ge\tau\cot\tau$. Moreover
+\begin{multline*}
+ \cos\tau\,(\cos2t-\cos2\tau)-(h-2\tau)(\cos t-\cos\tau)\\
+ =(\cos t-\cos\tau)\bigl(2\cos\tau\,(\cos t+\cos\tau)-(h-2\tau)\bigr)\ge0,
+\end{multline*}
+because $\cos t\ge\cos\tau\ge\frac1{\sqrt2}$ and $h<2$. Hence $U(0,\tau,t)\ge U(0,\tau,\tau)$.
+
+Let $\varphi=\frac\pi4-\tau\in(0,\frac\pi4)$. Then $\sin2\tau=\cos2\varphi$, $\cos2\tau=\sin2\varphi$ and $h-2\tau=2\varphi$, and
+\begin{align*}
+ 2\sin\tau\,U(0,\tau,\tau)
+ &=2\tau\cos^2\tau+\sin2\tau\cos2\tau-(h-2\tau)\sin2\tau-2(h-\tau)\sin^2\tau\\
+ &=\sin2\varphi\,(h+\cos2\varphi)-2\varphi\,(1+\cos2\varphi)=2\cos^2\varphi\;g(\varphi),
+\end{align*}
+where $g(\varphi)=\sin2\varphi+(h-1)\tan\varphi-2\varphi$. We have $g(0)=g(\frac\pi4)=0$ and
+\[
+ g'(\varphi)=\frac{(h-1)-\sin^22\varphi}{\cos^2\varphi}.
+\]
+The function $\sin^22\varphi$ is increasing on $[0,\frac\pi4]$. If $\sin^22\varphi\le h-1$, then $g$ does not decrease on $[0,\varphi]$, and $g(\varphi)\ge g(0)=0$. Otherwise $g$ does not increase on $[\varphi,\frac\pi4]$, and $g(\varphi)\ge g(\frac\pi4)=0$.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:smooth}}
+By symmetry let $\beta\ge\gamma$. We fix $\alpha$ and $\tau=\frac{\beta+\gamma}2$ and put $\beta=\tau+t$, $\gamma=\tau-t$. It is enough to show that $F$, as a function of $t\in[0,\tau]$, has a nonnegative derivative for $0<t<\tau$, since $t=\tau$ gives $F(\alpha,\beta+\gamma,0)$. It is differentiable on $[0,\tau]$ because the arguments of $\arcsin$ are in $[0,1)$. We write $A,B,C$ for $A(\alpha;\beta,\gamma)$, $A(\beta;\gamma,\alpha)$, $A(\gamma;\alpha,\beta)$ and
+\[
+ p=\sin\alpha,\quad q=\sin\beta,\quad r=\sin\gamma,\qquad \omega=\cos2\tau-p>0,\qquad \rho=\sqrt{1-p^2-q^2-r^2-2pqr}.
+\]
+Then
+\[
+ \rho^2=\cos^2\beta\cos^2\gamma-(p+qr)^2=\bigl(\cos(\beta+\gamma)-p\bigr)\bigl(\cos(\beta-\gamma)+p\bigr)=\omega\,(\cos2t+p)>0 .
+\]
+By the first equality, and as $\rho$ is symmetric in $p,q,r$,
+\[
+ \cos A=\frac\rho{\cos\beta\cos\gamma},\qquad\cos B=\frac\rho{\cos\gamma\cos\alpha},\qquad\cos C=\frac\rho{\cos\alpha\cos\beta}.
+\]
+
+We differentiate with respect to $t$, with $\beta'=1$ and $\gamma'=-1$. First, $1-\sin A=\omega/(\cos\beta\cos\gamma)$ and $2\cos\beta\cos\gamma=\cos2t+\cos2\tau$. Second,
+\[
+ (\sin B)'=\frac{(\cos\beta-p\cos\gamma)\cos\gamma-(q+pr)r}{\cos\alpha\cos^2\gamma}=\frac{\cos\beta\cos\gamma-qr-p}{\cos\alpha\cos^2\gamma}=\frac\omega{\cos\alpha\cos^2\gamma},
+\]
+and $\sin C$ is similar. If we divide by the cosines, we get
+\[
+ A'=-\frac{\omega\sin2t}{\rho\cos\beta\cos\gamma},\qquad B'=\frac\omega{\rho\cos\gamma},\qquad C'=-\frac\omega{\rho\cos\beta}.
+\]
+Let $m=\omega/(\rho\cos\beta\cos\gamma)>0$. The derivative of $F=(h-2\tau)A+(h-\gamma-\alpha)B+(h-\alpha-\beta)C$ is
+\begin{equation}\label{eq:dF}
+ F'=m\bigl[(h-\gamma-\alpha)\cos\beta-(h-\alpha-\beta)\cos\gamma-(h-2\tau)\sin2t\bigr]+B-C .
+\end{equation}
+Here
+\[
+ (h-\gamma-\alpha)\cos\beta-(h-\alpha-\beta)\cos\gamma=2t\cos\tau\cos t-2(h-\alpha-\tau)\sin\tau\sin t .
+\]
+For the term $B-C$ we have, as $\cos^2\alpha=(1-p)(1+p)$,
+\[
+ \sin(B-C)=\frac{\rho\,\bigl((q+pr)-(r+pq)\bigr)}{\cos^2\alpha\cos\beta\cos\gamma}=\frac{\rho\,(q-r)}{(1+p)\cos\beta\cos\gamma}\ge0 .
+\]
+As $\abs{B-C}<h$, this implies $B-C\ge\sin(B-C)$. We insert $q-r=2\cos\tau\sin t$ and $\rho=\omega(\cos2t+p)/\rho$ and get
+\[
+ B-C\ge m\cdot2\sin t\cos\tau\,\frac{\cos2t+p}{1+p}.
+\]
+With \eqref{eq:dF} this gives $F'\ge2m\sin t\;U(\alpha,\tau,t)\ge0$ by Lemma~\ref{lem:U}. \qed
 
 \section{Formal verification}\label{sec:lean}
 
@@ -376,15 +540,18 @@ Theorem~\ref{thm:power}, weighted finite sets & \texttt{powerBound}, \texttt{pow
 Corollary~\ref{cor:all} & \texttt{universalBound}, \texttt{measureUniversalBound}\\
 Theorem~\ref{thm:low} & \texttt{measureLowAngleBound}, \texttt{lowAngleBound}\\
 Theorem~\ref{thm:low}, for $K$, with weights & \texttt{measureLowBound}, \texttt{lowBound}\\
+Theorem~\ref{thm:many}, for $K$ & \texttt{energyBound}\\
+Theorem~\ref{thm:many}, for angles & \texttt{angleMaximum}, \texttt{angleValue}\\
+Proposition~\ref{prop:T} & \texttt{triple\_scalar}, \texttt{triple}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The statements are in the files \texttt{Statements.lean}, \texttt{PowerStatements.lean} and \texttt{LowStatements.lean}, and for Proposition~\ref{prop:three} in \texttt{ThreeLine.lean}, without proofs. The proofs use only the three standard axioms of Lean. The computation of Section~\ref{sec:computer} is part of the formal proof: each of the $18\,240$ boxes is evaluated by the kernel of Lean, which uses its built-in arithmetic for large integers, and not by compiled code. That an accepted box implies the inequality for real numbers, that the charts cover all triples, and that the dropped coefficients are zero is also proved in Lean. The kernel needs between one and two hours on one core for the boxes.
+The files \texttt{Statements.lean}, \texttt{PowerStatements.lean} and \texttt{LowStatements.lean} contain the statements without proofs. The one of Proposition~\ref{prop:three} is in \texttt{ThreeLine.lean}. Those for Theorem~\ref{thm:many} are in the file \texttt{Statements.lean} of the folder \texttt{ManyLines}. Its formal proof is the one by induction. The proof in Section~\ref{sec:chx} is not formalized. The proofs use only the three standard axioms of Lean. The computation of Section~\ref{sec:computer} is part of the formal proof: each of the $18\,240$ boxes is evaluated by the kernel of Lean, which uses its built-in arithmetic for large integers, and not by compiled code. That an accepted box implies the inequality for real numbers, that the charts cover all triples, and that the dropped coefficients are zero is also proved in Lean. The kernel needs between one and two hours on one core for the boxes.
 
 \section{Open questions}
 \begin{enumerate}
 \item Is \eqref{eq:cont} true for all probability measures in dimensions $d\ge25$? By Theorem~\ref{thm:tight}, a counterexample is not isotropic.
-\item What is in general the largest sum of angles for $N$ lines in $\R^d$ if $d\ge4$, $N>d$ and $d\nmid N$? Here \eqref{eq:conj} is not sharp.
+\item What is in general the largest sum of angles for $N$ lines in $\R^d$ if $d\ge4$, $N>2d$ and $d\nmid N$? Here \eqref{eq:conj} is not sharp, and neither is Theorem~\ref{thm:many}, if the conjecture is true.
 \item Which measures attain equality in Theorem~\ref{thm:mixed}? They are isotropic: \eqref{eq:strong}, which passes to measures, and \eqref{eq:trace} give $\E D(K(X,Y))=0$ and $\E\ip XY^2=\frac1d$. For finite sets this is part of the formal proof. The strict inequalities in the computation indicate that they are the following. The space $\R^d$ is an orthogonal sum of lines and planes that carry the measure, each part has mass proportional to its dimension, and in each plane the measure on lines is invariant under the quarter turn. We have not formalized this.
 \end{enumerate}
 
@@ -397,8 +564,10 @@ AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean 
 \bibitem{BM} D. Bilyk and R. W. Matzke, On the Fejes T\'oth problem about the sum of angles between lines, \emph{Proc. Amer. Math. Soc.} 147 (2019), 51--59, \href{https://arxiv.org/abs/1801.07837}{arXiv:1801.07837}.
 \bibitem{CHX} S. Chen, Y. Hu and Z.-F. Xu, \emph{On the Fejes T\'oth problem in dimension three}, December 2026, \url{https://github.com/ZhefengXu/On-the-Fejes-Toth-problem-in-dimension-three}.
 \bibitem{Duncan} D. Duncan, \emph{A dimension-free bound for powers of the projective angle}, December 2026, \href{https://doi.org/10.5281/zenodo.24961768}{doi:10.5281/zenodo.24961768}.
+\bibitem{Eriksson} L. Eriksson, \emph{The Fejes T\'oth angle sum through nine lines}, AIRR working paper ARR-2026-6KWSA3PP4Q8SGSWY, version~1, December 22, 2026, \url{https://airr.science/papers/ARR-2026-6KWSA3PP4Q8SGSWY/versions/v1/}.
 \bibitem{FT} L. Fejes T\'oth, \"Uber eine Punktverteilung auf der Kugel, \emph{Acta Math. Acad. Sci. Hungar.} 10 (1959), 13--19.
 \bibitem{FVZ} F. Fodor, V. V\'igh and T. Zarn\'ocz, On the angle sum of lines, \emph{Arch. Math. (Basel)} 106 (2016), 91--100.
+\bibitem{GP} A. Glazyrin and J. Park, Repeated minimizers of $p$-frame energies, \emph{SIAM J. Discrete Math.} 34 (2020), 2411--2423, \href{https://arxiv.org/abs/1901.06096}{arXiv:1901.06096}.
 \bibitem{GL} D. V. Gorbachev and D. R. Lepetkov, Refinement of the mean angle estimation in the Fejes T\'oth problem, \emph{Chebyshevskii Sb.} 23 (2022), no.~3, 245--248 (in Russian), \href{https://doi.org/10.22405/2226-8383-2022-23-3-245-248}{doi:10.22405/2226-8383-2022-23-3-245-248}.
 \bibitem{LM1} T. Lim and R. J. McCann, On Fejes T\'oth's conjectured maximizer for the sum of angles between lines, \emph{Appl. Math. Optim.} 84 (2021), 3217--3227, \href{https://arxiv.org/abs/2007.08698}{arXiv:2007.08698}.
 \bibitem{LM2} T. Lim and R. J. McCann, Maximizing expected powers of the angle between pairs of points in projective space, \emph{Probab. Theory Related Fields} 184 (2022), 1197--1214, \href{https://arxiv.org/abs/2007.13052}{arXiv:2007.13052}.

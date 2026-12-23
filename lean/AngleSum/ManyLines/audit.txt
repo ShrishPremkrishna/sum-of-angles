@@ -1,0 +1,39 @@
+def FejesToth.h : ℝ :=
+Real.pi / 2
+def FejesToth.K : ℝ → ℝ :=
+fun x => Real.arcsin |x| / h
+def FejesToth.ManyLines.pairSum.{u_1, u_2} : {ι : Type u_1} →
+  {E : Type u_2} →
+    [Fintype ι] → [LinearOrder ι] → [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (ℝ → ℝ) → (ι → E) → ℝ :=
+fun {ι} {E} [Fintype ι] [LinearOrder ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E] f x =>
+  ∑ i, ∑ j with i < j, f (inner ℝ (x i) (x j))
+def FejesToth.ManyLines.repeated.{u_1} : {d : ℕ} → {E : Type u_1} → 0 < d → (Fin d → E) → (N : ℕ) → Fin N → E :=
+fun {d} {E} hd e N i => e ⟨↑i % d, ⋯⟩
+def FejesToth.ManyLines.EnergyBound.{u, v} : Prop :=
+∀ {ι : Type u} {E : Type v} [inst : Fintype ι] [inst_1 : LinearOrder ι] [inst_2 : NormedAddCommGroup E]
+  [inst_3 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (x : ι → E),
+  (∀ (i : ι), ‖x i‖ = 1) → ↑(Fintype.card ι) ≤ ↑(Module.finrank ℝ E) + pairSum K x
+def FejesToth.ManyLines.AngleMaximum.{v} : Prop :=
+∀ {d N : ℕ} {E : Type v} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (hd : 0 < d),
+  N ≤ 2 * d →
+    ∀ (e : OrthonormalBasis (Fin d) ℝ E) (x : Fin N → E),
+      (∀ (i : Fin N), ‖x i‖ = 1) →
+        pairSum (fun t => Real.arccos |t|) x ≤ pairSum (fun t => Real.arccos |t|) (repeated hd (⇑e) N)
+def FejesToth.ManyLines.AngleValue.{v} : Prop :=
+∀ {d N : ℕ} {E : Type v} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (hd : 0 < d),
+  d ≤ N →
+    N ≤ 2 * d →
+      ∀ (e : OrthonormalBasis (Fin d) ℝ E),
+        (∀ (i : Fin N), ‖repeated hd (⇑e) N i‖ = 1) ∧
+          pairSum (fun t => Real.arccos |t|) (repeated hd (⇑e) N) = (↑N * (↑N - 1) / 2 - (↑N - ↑d)) * (Real.pi / 2)
+@triple_scalar : ∀ {x y z : ℝ},
+  |x| ≤ 1 →
+    |y| ≤ 1 →
+      |z| ≤ 1 →
+        K (projected x y z) * (1 - K y - K z) + K (projected y z x) * (1 - K z - K x) +
+            K (projected z x y) * (1 - K x - K y) ≤
+          K x + K y + K z
+'FejesToth.ManyLines.energyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.ManyLines.angleMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.ManyLines.angleValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.ManyLines.triple_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
