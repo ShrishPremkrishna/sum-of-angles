@@ -1,0 +1,412 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sums of angles between lines in higher dimensions},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\norm}[1]{\|#1\|}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+
+\title{Sums of angles between lines in higher dimensions}
+\author{Shrish Premkrishna}
+\date{December 2026}
+\subjclass[2020]{Primary 52C35; Secondary 52A40, 42C15, 31C20}
+\keywords{Fejes T\'oth, sum of angles, lines through the origin, tight frame, isotropic measure, energy, formal proof}
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\begin{document}
+\begin{abstract}
+Fejes T\'oth conjectured in 1959 for $\R^3$, and others later for $\R^d$, that the sum of the angles between $N$ lines through the origin is largest when the lines are spread evenly over the axes of an orthonormal basis. In terms of measures, the mean angle between two independent random lines in $\R^d$ should be at most $\frac\pi2(1-\frac1d)$. We prove this bound for all probability measures if $d\le24$, and for all isotropic measures in every dimension. The first result is the conjecture in $\R^d$ for all $N$ divisible by $d$ in these dimensions. The second one contains all unit-norm tight frames. Moreover, for every exponent $p\ge\frac76$, every $d$ and every probability measure, the mean $p$-th power of the angle is at most $(\frac\pi2)^p(1-\frac1d)$, with equality only for the uniform measure on an orthonormal basis. For $p=1$ and arbitrary measures in every dimension we get the conjectured bound with $0.9476/d$ in place of $1/d$. The general conjecture remains open. The proofs are inductions on the dimension, based on inequalities for three lines that are checked by computer. All of this has been formally verified in Lean, including the computations.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For unit vectors $x,y\in\R^d$ let
+\[
+ \theta(x,y)=\arccos\abs{\ip xy}\in[0,\tfrac\pi2]
+\]
+be the angle between the lines that they span. In 1959, L.\ Fejes T\'oth \cite{FT} asked for the largest sum of the angles between $N$ lines in $\R^3$. He conjectured that it is attained by the axes of an orthonormal basis, each repeated as evenly as possible, and proved this for $N\le6$. Petrov \cite{Petrov} stated the conjecture for every dimension, see also \cite{FVZ,BM}. For $d\mid N$ the conjectured bound is
+\begin{equation}\label{eq:conj}
+ \sum_{i,j=1}^N\theta(x_i,x_j)\le\frac\pi2\Bigl(N^2-\frac{N^2}d\Bigr),
+\end{equation}
+where the sum is over ordered pairs. If \eqref{eq:conj} holds for all $N$ divisible by $d$, then for every probability measure $\mu$ on the unit sphere $S^{d-1}$
+\begin{equation}\label{eq:cont}
+ \E\,\theta(X,Y)\le\frac\pi2\Bigl(1-\frac1d\Bigr),\qquad X,Y\sim\mu\text{ independent,}
+\end{equation}
+and conversely, see Bilyk and Matzke~\cite{BM}. An orthonormal basis with equal weights attains equality. For $p=1$ it is not the only one: in the plane of two basis vectors one may replace half of the mass by a rotated copy.
+
+\subsection*{Known results}
+The case $d=2$ is due to Fodor, V\'igh and Zarn\'ocz \cite{FVZ} and, with several proofs, to Bilyk and Matzke \cite{BM}. The bound \eqref{eq:cont} was known for $d\le3$ only. For $d=3$ the case $N=7$ was settled by Ben-Av, Chen, Goldberger and Okoudjou~\cite{BCGO}, and a proof for all $N$, together with \eqref{eq:cont} and all cases of equality, was given by Chen, Hu and Xu \cite{CHX}, with a formalization in Lean. For $N=d+1$ and $N=d+2$ in every dimension, proofs have been posted in \cite{Pelteshki,Pazienza}, which we have not checked. For $d\ge4$ and general $\mu$ the best bound that we know of is
+\[
+ \E\,\theta(X,Y)\le\frac\pi2-\frac{69}{50\,d}
+\]
+by Bilyk and Matzke \cite{BM}. In the form of Corollary~\ref{cor:all} below its constant is $\frac{69}{25\pi}=0.8785$. For $d=3$, Gorbachev and Lepetkov \cite{GL} have the constant $0.9311$, and they show that their method does not give~$1$.
+
+Lim and McCann \cite{LM1,LM2} put the conjecture in a family. They ask for which $p$ the mean of $\theta^p$ is maximized by the uniform measure on an orthonormal basis. If this holds for one $p$, then it holds with uniqueness for all larger ones, and so for every $d$ there is a threshold. It is less than~$2$ by \cite{LM2} and its appendix by Bilyk, Glazyrin, Matzke, Park and Vlasiuk. The conjecture \eqref{eq:cont} says that it is~$1$. Duncan \cite{Duncan} proved that in every dimension $d\ge3$ it is at most $1.590$, with smaller values in low dimensions, also for complex and quaternionic lines and for the Cayley plane.
+
+\subsection*{Results}
+Write
+\[
+ K(x,y)=1-\frac{\theta(x,y)}{\pi/2}=\frac2\pi\arcsin\abs{\ip xy},
+\]
+so that $K=0$ for perpendicular and $K=1$ for equal lines. Then \eqref{eq:cont} says $\E K(X,Y)\ge\frac1d$. The same is true and simple for $\ip XY^2$ in place of~$K$. Neither kernel is larger than the other: we have $K>\ip xy^2$ for $\frac\pi4<\theta<\frac\pi2$ and $K<\ip xy^2$ for $0<\theta<\frac\pi4$. We prove that a mixture works.
+
+\begin{theorem}\label{thm:mixed}
+Let $d\ge1$, and let $X,Y$ be independent with the same distribution on $S^{d-1}$. Then
+\[
+ \E\Bigl[\tfrac35K(X,Y)+\tfrac25\ip XY^2\Bigr]\ge\frac1d .
+\]
+\end{theorem}
+
+A probability measure $\mu$ on $S^{d-1}$ is \emph{isotropic} if $\E\ip vX^2=\frac1d\norm v^2$ for all $v\in\R^d$. For the uniform measure on $x_1,\dots,x_N$ this says that these vectors form a \emph{unit-norm tight frame}.
+
+\begin{theorem}\label{thm:tight}
+Every isotropic probability measure on $S^{d-1}$ satisfies \eqref{eq:cont}. In particular, \eqref{eq:conj} holds for every unit-norm tight frame $x_1,\dots,x_N$ in $\R^d$, for all $d$ and~$N$.
+\end{theorem}
+
+This is sharp for all $d$, and for tight frames whenever $d\mid N$. If $d\nmid N$, then the value conjectured by Fejes T\'oth is smaller than the right side of~\eqref{eq:conj}.
+
+\begin{theorem}\label{thm:power}
+Let $p\ge\frac76$ and $d\ge1$, and let $X,Y$ be independent with the same distribution $\mu$ on $S^{d-1}$. Then
+\[
+ \E\,\theta(X,Y)^p\le\Bigl(\frac\pi2\Bigr)^p\Bigl(1-\frac1d\Bigr).
+\]
+Equality holds if and only if there is an orthonormal basis $e_1,\dots,e_d$ with $\mu(\{e_i,-e_i\})=\frac1d$ for all~$i$.
+\end{theorem}
+
+So the threshold of Lim and McCann is at most $\frac76$ in every dimension. The proof works down to about $1.157$, see Remark~\ref{rem:sharp}.
+
+\begin{corollary}\label{cor:all}
+For every probability measure on $S^{d-1}$ and $X,Y$ as above,
+\[
+ \E K(X,Y)\ge\frac{0.9476}d,\qquad\text{that is,}\qquad \E\,\theta(X,Y)\le\frac\pi2\Bigl(1-\frac{0.9476}d\Bigr).
+\]
+\end{corollary}
+
+For arbitrary measures in high dimensions we do not settle \eqref{eq:cont}. Theorem~\ref{thm:mixed} shows how far a measure can be from it: if $S=\E XX^\top$, then
+\begin{equation}\label{eq:defect}
+ \E K(X,Y)\ge\frac1d-\frac23\,\Bigl\|S-\frac1dI\Bigr\|_F^2 .
+\end{equation}
+
+In low dimensions a refinement of the method gives everything.
+
+\begin{theorem}\label{thm:low}
+Let $1\le d\le24$. Then \eqref{eq:cont} holds for every probability measure on $S^{d-1}$, and \eqref{eq:conj} holds for all $N$ and all unit vectors $x_1,\dots,x_N$ in $\R^d$.
+\end{theorem}
+
+If $d\mid N$, then this is the conjecture in $\R^d$ for these $N$, as evenly repeated bases attain equality. It is new for $4\le d\le24$, as far as we know. It also implies that for these $d$ and all $p>1$ only the measures in Theorem~\ref{thm:power} maximize the mean of~$\theta^p$, by \cite{LM2} or by the proof of Theorem~\ref{thm:power} with $\eta^p\le\eta$. For $d\nmid N$ the bound \eqref{eq:conj} is not sharp. So this theorem does not settle the conjecture if $N>d$ and $d\nmid N$.
+
+\subsection*{The method}
+Chen, Hu and Xu \cite{CHX} average an inequality over all directions and project along each of them. Duncan \cite{Duncan} uses a third point of the configuration. We project along the lines of the configuration and use the result as an induction on the dimension. The projections of the other lines get weights, and the bound in dimension $d-1$ is applied to them. What is needed for this is one inequality for three lines, Proposition~\ref{prop:three}. It does not contain~$d$, because three lines span at most three dimensions. For three-point bounds see Bachoc and Vallentin~\cite{BV}. The three-line inequality is an equality for all planar triples and for all triples with a line perpendicular to the other two. We prove it by a computation with exact integers on $6290$ boxes. For Theorem~\ref{thm:low} the inequality for three lines depends on~$d$. But it depends on a parameter in an affine way, and so it suffices to check it at the two ends.
+
+\section{Consequences of Theorem~\ref{thm:mixed}}
+
+Let $X,Y$ be as above and $S=\E XX^\top$. Then $\tr S=1$ and
+\begin{equation}\label{eq:trace}
+ \E\ip XY^2=\tr S^2=\frac1d+\Bigl\|S-\frac1dI\Bigr\|_F^2\ge\frac1d .
+\end{equation}
+With Theorem~\ref{thm:mixed} this gives \eqref{eq:defect}. If $\mu$ is isotropic, then $S=\frac1dI$ and $\E K\ge\frac1d$, which is Theorem~\ref{thm:tight}.
+
+For the other two results we compare functions of $K$. Put
+\[
+ Q(a)=\sin^2\bigl(\tfrac\pi2a\bigr)\quad(0\le a\le1),\qquad\text{so that}\qquad \ip xy^2=Q(K(x,y)).
+\]
+
+\begin{proof}[Proof of Corollary~\ref{cor:all}]
+With $s=\frac\pi2a$, the maximum of $Q(a)/a$ on $(0,1]$ is attained where $\tan s=2s$, at $s=1.16556\dots$, and is $1.13821\dots$. Hence $\frac35a+\frac25Q(a)\le(\frac35+\frac25\cdot1.13823)a$, and $0.9476\,(\frac35+\frac25\cdot1.13823)<1$.
+\end{proof}
+
+\begin{lemma}\label{lem:power}
+If $0<y<1$ and $p\ge\frac76$, then $y^p<\frac35y+\frac25\sin^2(\frac\pi2y)$.
+\end{lemma}
+\begin{proof}
+We may assume $p=\frac76$. We have to show $y^{1/6}<\frac35+\frac25q(y)$, where $q(y)=\sin^2(\frac\pi2y)/y$. The function $y^{1/6}$ is concave and lies below its tangents.
+
+Let $y\le0.3$. The tangent at $\frac18$ gives $y^{1/6}\le0.58926+0.94281\,y$, and $\sin^2(\frac\pi2y)=\frac12(1-\cos\pi y)\ge\frac{\pi^2}4y^2-\frac{\pi^4}{48}y^4$. So the difference of the two sides is at least $0.0107+0.0441\,y-0.8118\,y^3$. This is concave in~$y$ and positive at $0$ and at~$0.3$.
+
+Let $0.3\le y\le0.4$. Here $q$ is increasing, and $\frac35+\frac25q(0.3)>0.87>0.86>0.4^{1/6}$.
+
+Let $0.4\le y<1$. The tangent at $1$ gives $y^{1/6}\le\frac{5+y}6$. So it is enough to show that $g(y)=\sin^2(\frac\pi2y)-\frac{7y+5y^2}{12}$ is positive. On $[\frac12,1]$ it is concave, with $g(\frac12)>0$ and $g(1)=0$. On $[0.4,\frac12]$ the function $\sin^2(\frac\pi2y)$ is convex and so at least $\frac12+\frac\pi2(y-\frac12)$. If we replace it by this, we get a concave function that is positive at $0.4$ and at~$\frac12$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+Put $\eta=\theta(X,Y)/\frac\pi2=1-K(X,Y)$. Then $\sin^2(\frac\pi2\eta)=1-\ip XY^2$. By Lemma~\ref{lem:power} and Theorem~\ref{thm:mixed},
+\[
+ \E\,\eta^p\le\E\bigl[\tfrac35\eta+\tfrac25\sin^2(\tfrac\pi2\eta)\bigr]=1-\E\bigl[\tfrac35K(X,Y)+\tfrac25\ip XY^2\bigr]\le1-\frac1d .
+\]
+If equality holds, then $\eta\in\{0,1\}$ almost surely. The set of pairs with $0<\eta<1$ is open, and so any two points of the support of $\mu$ span equal or perpendicular lines. Therefore $\mu$ is carried by $\pm e_1,\dots,\pm e_k$ for orthonormal vectors with $k\le d$. If their masses are $\mu_1,\dots,\mu_k$, then $\E\,\eta^p=1-\sum\mu_i^2$. As $\sum\mu_i=1$, this is $1-\frac1d$ only if $k=d$ and all $\mu_i=\frac1d$. Conversely, these measures attain equality.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+Lemma~\ref{lem:power} is true exactly for $p\ge1.15689\dots$, by a numerical computation. We chose $\frac76$ for a short proof.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:mixed}}
+
+\subsection{Three lines}
+Besides $Q$ we use the functions
+\begin{align*}
+ D(a)&=a-Q(a), & J(a)&=\tfrac35a+\tfrac25Q(a)=a-\tfrac25D(a),\\
+ u(b)&=b-\tfrac1{10}D(b), & l(b)&=1-b-\tfrac12D(b)
+\end{align*}
+on $[0,1]$. We have $D(1-b)=-D(b)$, and $D(b)\le b$ for $b\le\frac12$, $D(b)\le0$ for $b\ge\frac12$. Hence
+\begin{equation}\label{eq:l}
+ l(b)\ge0,\qquad u(b)+l(b)=1-\tfrac35D(b).
+\end{equation}
+For later use we let $w$ depend on a parameter. For $0\le f\le1$, $T\ge0$ and $b,c\in[0,1]$ let $w_f(b)=b-\frac12+fD(b)$ and
+\begin{align*}
+ C_f(b,c)&=\tfrac12\bigl(w_f(1-\abs{b-c})-w_f(\abs{1-b-c})\bigr),\\
+ B_{f,T}(b,c)&=\tfrac12\bigl(w_f(1-\abs{b-c})+w_f(\abs{1-b-c})\bigr)-2w_f(b)w_f(c)-T\,D(b)D(c).
+\end{align*}
+In this section $f=\frac15$ and $T=\frac9{50}$, and we write $C$ and $B$.
+
+Let $x,y,z$ be unit vectors. Choose the signs of $y$ and $z$ such that $\ip xy,\ip xz\ge0$. Let $r_x(y,z)$ be the inner product of the normalized projections of $y$ and $z$ to the hyperplane $x^\perp$. If $y$ or $z$ is $\pm x$, put $r_x(y,z)=0$. With $b=K(x,y)$, $c=K(x,z)$, $r=r_x(y,z)$ and $t=\frac2\pi\arcsin r$, define
+\[
+ H_x(y,z)=u(b)u(c)+l(b)l(c)\,J(\abs t)+B(b,c)\,r^2+C(b,c)\,\frac{3r+t}4 .
+\]
+If $\ip xy=0$, then $C(b,c)=0$, and so the choice of the sign of $y$ does not matter. We fix one choice for each $y$.
+
+\begin{proposition}\label{prop:three}
+For all unit vectors $x,y,z$,
+\[
+ H_x(y,z)+H_y(z,x)+H_z(x,y)\le J(K(y,z))+J(K(z,x))+J(K(x,y)).
+\]
+\end{proposition}
+This is proved by computer in Section~\ref{sec:computer}. The rest of the proof is by hand.
+
+\subsection{Positivity}
+\begin{lemma}\label{lem:pos}
+Let $0\le f\le1$ and
+\begin{equation}\label{eq:T}
+ 0\le T\le\frac{16(1+f)}{\pi^2-8}-2f(1+f).
+\end{equation}
+Let $x\in S^{d-1}$, let $y_1,\dots,y_N\in S^{d-1}$ and $m_1,\dots,m_N\in\R$. Put $b_j=K(x,y_j)$ and $r_{jk}=r_x(y_j,y_k)$. Then for $0\le\rho\le1$
+\[
+ \sum_{j,k}m_jm_k\,B_{f,T}(b_j,b_k)\,r_{jk}^2\ge0,\qquad
+ \sum_{j,k}m_jm_k\,C_f(b_j,b_k)\bigl((1-\rho)r_{jk}+\rho\tfrac2\pi\arcsin r_{jk}\bigr)\ge0 .
+\]
+\end{lemma}
+For $f=\frac15$ the right side of \eqref{eq:T} is more than $9$, and so $T=\frac9{50}$ is allowed.
+\begin{proof}
+The matrix $(r_{jk})$ is the Gram matrix of the projections, where those with $y_j=\pm x$ are replaced by~$0$. Hence it is positive semidefinite. By Schur's product theorem the same holds for $(r_{jk}^2)$ and, since the power series of $\arcsin$ has nonnegative coefficients, for the matrix of the last factors. So it is enough to show that the matrices $C_f(b_j,b_k)$ and $B_{f,T}(b_j,b_k)$ are positive semidefinite.
+
+Let $\ip gh=\int_0^{1/2}gh\,ds$ in $L^2(0,\frac12)$, and let $\gamma(s)=\cos\pi s$. We have
+\begin{equation}\label{eq:moments}
+ \ip11=\tfrac12,\qquad\ip1\gamma=\tfrac1\pi,\qquad\ip\gamma\gamma=\tfrac14 .
+\end{equation}
+Consider the bilinear form
+\[
+ \Phi(g,h)=(1+f)\ip gh-\tfrac{f\pi^2}2\ip g\gamma\ip h\gamma .
+\]
+By the Cauchy--Schwarz inequality $\Phi(g,g)\ge\kappa\norm g^2$ with $\kappa=1+f-\frac{f\pi^2}8>0$. So $\Phi$ is positive definite.
+
+\emph{The kernel $C_f$.} Let $\beta_b$ be the indicator function of $(0,\min(b,1-b))$. Then $\ip{\beta_b}\gamma=\frac1\pi\sin\pi b$. As $D(b)=b-\frac12+\frac12\cos\pi b$, a calculation gives
+\[
+ C_f(b,c)=(1+f)\min(b,1-b,c,1-c)-\tfrac f2\sin\pi b\,\sin\pi c=\Phi(\beta_b,\beta_c).
+\]
+
+\emph{The kernel $B_{f,T}$.} Let $\varphi_b$ be the function that is $\sgn(b-\frac12)$ on $(0,\abs{b-\frac12})$ and $0$ elsewhere. Then $\ip{\varphi_b}1=b-\frac12$ and $\ip{\varphi_b}\gamma=-\frac1\pi\cos\pi b$. As before,
+\[
+ \tfrac12\bigl(w_f(1-\abs{b-c})+w_f(\abs{1-b-c})\bigr)=\Phi(\varphi_b,\varphi_c).
+\]
+By \eqref{eq:moments} we have $\Phi(1,g)=(1+f)\ip g1-\frac{f\pi}2\ip g\gamma$ and $\Phi(\gamma,g)=\kappa\ip g\gamma$. Hence
+\[
+ w_f(b)=\Phi(1,\varphi_b),\qquad D(b)=\ip{\varphi_b}1-\tfrac\pi2\ip{\varphi_b}\gamma=\Phi(\psi,\varphi_b),\qquad\psi=\frac1{1+f}\Bigl(1-\frac\pi{2\kappa}\gamma\Bigr).
+\]
+The functions $1$ and $\psi$ are orthogonal for $\Phi$, because $\Phi(\psi,1)=\ip11-\frac\pi2\ip1\gamma=0$. Moreover $\Phi(1,1)=\frac12$ and
+\[
+ \Phi(\psi,\psi)=\ip\psi1-\frac\pi2\ip\psi\gamma=\frac{\pi^2-8}{16(1+f)\kappa}=\Bigl(\frac{16(1+f)}{\pi^2-8}-2f(1+f)\Bigr)^{-1}\le\frac1T .
+\]
+By Bessel's inequality for $\Phi$, every $g$ satisfies $\Phi(g,g)\ge2\,\Phi(1,g)^2+T\,\Phi(\psi,g)^2$. For $g=\sum m_j\varphi_{b_j}$ this is the assertion for~$B_{f,T}$.
+\end{proof}
+
+\subsection{Induction}
+\begin{theorem}\label{thm:finite}
+Let $x_1,\dots,x_N\in S^{d-1}$ and $m_1,\dots,m_N\ge0$. Put $M=\sum m_i$ and $K_{ij}=K(x_i,x_j)$. Then
+\[
+ \sum_{i,j}m_im_j\,J(K_{ij})\ge\frac{M^2}d .
+\]
+\end{theorem}
+\begin{proof}
+We use induction on $d$. For $d=1$ all $K_{ij}$ are $1$. Let $d\ge2$ and $M>0$. Fix $i$ and consider the projection along $x_i$. Give the normalized projection of $x_j$ to $x_i^\perp$ the weight $m_jl(K_{ij})\ge0$. The induction hypothesis in the $(d-1)$-dimensional space $x_i^\perp$, for which lines with $x_j=\pm x_i$ do not matter because $l(1)=0$, says
+\[
+ \sum_{j,k}m_jm_k\,l(K_{ij})l(K_{ik})\,J(\abs{t})\ge\frac{L_i^2}{d-1},\qquad L_i=\sum_jm_jl(K_{ij}),
+\]
+with $t$ as in the definition of $H_{x_i}(x_j,x_k)$. Let $U_i=\sum_jm_ju(K_{ij})$. By Lemma~\ref{lem:pos}, the Cauchy--Schwarz inequality and \eqref{eq:l},
+\[
+ \sum_{j,k}m_jm_kH_{x_i}(x_j,x_k)\ge U_i^2+\frac{L_i^2}{d-1}\ge\frac{(U_i+L_i)^2}d=\frac1d\Bigl(M-\frac35\sum_jm_jD(K_{ij})\Bigr)^2 .
+\]
+We multiply by $m_i$, sum over $i$, and use that the square is convex. With $\Delta=\sum_{i,j}m_im_jD(K_{ij})$ this gives
+\[
+ \sum_{i,j,k}m_im_jm_kH_{x_i}(x_j,x_k)\ge\frac1{dM}\Bigl(M^2-\frac35\Delta\Bigr)^2 .
+\]
+Now we sum Proposition~\ref{prop:three} over all triples with the weights $m_im_jm_k$. Each of the three terms on the left contributes the same, and so does each term on the right. Hence
+\begin{equation}\label{eq:strong}
+ \sum_{i,j}m_im_jJ(K_{ij})\ge\frac1{dM^2}\Bigl(M^2-\frac35\Delta\Bigr)^2 .
+\end{equation}
+If $\Delta\le0$, then the right side is at least $M^2/d$. If $\Delta\ge0$, then we use $J=Q+\frac35D$ and \eqref{eq:trace}, that is, $\sum m_im_jJ(K_{ij})\ge\sum m_im_j\ip{x_i}{x_j}^2\ge M^2/d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixed}]
+Apply Theorem~\ref{thm:finite} with equal weights to $N$ independent samples of $\mu$ and take expectations. The diagonal terms contribute at most $N$, and so $\frac{N-1}N\E J(K(X,Y))+\frac1N\ge\frac1d$. Let $N\to\infty$.
+\end{proof}
+
+\begin{remark}\label{rem:three}
+If we expand the square in \eqref{eq:strong}, we get $\sum m_im_j\bigl[Q+(\frac35+\frac6{5d})D\bigr](K_{ij})\ge\frac{M^2}d$. For $d=3$ the function in brackets is $Q+D=K$. So the argument contains another proof of \eqref{eq:cont} for $d=3$, which is due to Chen, Hu and Xu~\cite{CHX}. For $d=2$ it is $Q+\frac65D=\frac65K-\frac15Q$, and \eqref{eq:cont} follows with~\eqref{eq:trace}.
+\end{remark}
+
+\section{All measures in dimensions up to 24}\label{sec:low}
+
+\subsection{A family of kernels}
+Now the target is $K$ itself. For parameters $f,g,\rho,\eta$ put $A=\frac{f^2}4-fg-\frac{g^2}4-\eta$ and $\ell(b)=1-b-\frac{11}{20}D(b)$, which is nonnegative as in~\eqref{eq:l}. With $b,c,r,t$ as before, $D=D(b)$ and $D'=D(c)$, let
+\begin{align*}
+ G_x(y,z)={}&(1-r^2)\bigl[bc+\tfrac g2(D+D')+\tfrac{f-g}2(bD'+cD)+A\,DD'\bigr]\\
+ &+r^2\bigl[\tfrac12+\tfrac12\bigl(w_f(1-\abs{b-c})+w_f(\abs{1-b-c})\bigr)-\tfrac f2(D+D')\bigr]\\
+ &+(1-g)\,\ell(b)\ell(c)\,(\abs t-r^2)+C_f(b,c)\bigl((1-\rho)r+\rho t\bigr).
+\end{align*}
+We use two choices of the parameters,
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & $f$ & $g$ & $\rho$ & $\eta$\\
+\midrule
+$G^0$ & $1/4$ & $1/2$ & $0.59$ & $0.14$\\
+$G^1$ & $9/10$ & $9/110$ & $0.329$ & $0.56$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{prop:ends}
+For $i\in\{0,1\}$ and all unit vectors $x,y,z$,
+\[
+ G^i_x(y,z)+G^i_y(z,x)+G^i_z(x,y)\le K(y,z)+K(z,x)+K(x,y).
+\]
+\end{proposition}
+This is proved by computer, see Section~\ref{sec:computer}. It implies the same inequality for $G^s=(1-s)G^0+sG^1$ with $0\le s\le1$. Let $f,g,A$ be the same convex combinations of their values at the ends. Apart from the last term, $G^s$ has the form above with these parameters and with $\eta=\frac{f^2}4-fg-\frac{g^2}4-A$, since $w_f$ is affine in~$f$. The last term is a convex combination of terms that are covered by Lemma~\ref{lem:pos}.
+
+\subsection{Induction}
+\begin{proof}[Proof of Theorem~\ref{thm:low}]
+As in Section~3 it is enough to show $\sum m_im_jK_{ij}\ge M^2/d$ for finite sets with weights $m_i\ge0$. For $d=1$ this is clear, and for $d=2$ it is in Remark~\ref{rem:three}. Let $3\le d\le24$ and $n=d-1$. We choose $s$ such that
+\begin{equation}\label{eq:fg}
+ (n-1)g=2f,\qquad\text{that is,}\qquad s=\frac{55(n-2)}{143+46(n-1)}\in[0,1].
+\end{equation}
+Put
+\begin{gather*}
+ u=b+\tfrac f2D(b),\qquad L=\tfrac{3f+g}2-\tfrac{11}{20},\qquad
+ j=\ell(b)-\tfrac LgD(b),\\
+ \zeta=\tfrac{1-g}gL^2,\qquad T=\tfrac{f(f+g)}2+(n-1)\eta ,
+\end{gather*}
+and let $u',\ell',j'$ be the values at $c$. By \eqref{eq:fg} and expansion, $G^s_x(y,z)$ without its last term is equal to
+\begin{multline*}
+ uu'+\frac{(1-u)(1-u')}n+(1-g)\,\ell\ell'\Bigl(\abs t-\frac1n\Bigr)+g\,jj'\Bigl(r^2-\frac1n\Bigr)\\
+ +\Bigl(\eta-\frac\zeta n\Bigr)DD'\,(nr^2-1)+B_{f,T}(b,c)\,r^2 .
+\end{multline*}
+For the $22$ values $n=2,\dots,23$ one checks with rational numbers that
+\[
+ n\eta\ge\zeta,\qquad 2f(1+f)+T\le8.55\,(1+f).
+\]
+The second condition implies \eqref{eq:T}, because $\frac{16}{\pi^2-8}=8.557\dots$.
+
+Fix $x=x_i$ and sum over $y=x_j$ and $z=x_k$ with the weights $m_jm_k$. The first two terms give at least $M^2/(n+1)=M^2/d$, by the Cauchy--Schwarz inequality. The term with $\ell\ell'$ is nonnegative by the induction hypothesis in $x_i^\perp$ with the weights $m_j\ell(K_{ij})\ge0$. The terms with $jj'$ and $DD'$ are nonnegative because
+\[
+ \sum_{j,k}c_jc_k\,r_{jk}^2\ge\frac1n\Bigl(\sum_jc_j\Bigr)^2
+\]
+for all real $c_j$ that vanish if $x_j=\pm x_i$, by~\eqref{eq:trace} in $x_i^\perp$ for signed weights. Here we use $j(1)=D(1)=0$. The other terms are nonnegative by Lemma~\ref{lem:pos}. Hence $\sum_{j,k}m_jm_kG^s_{x_i}(x_j,x_k)\ge M^2/d$ for every~$i$. If we sum the inequality of Proposition~\ref{prop:ends} for $G^s$ over all triples with weights, we get $3M\sum m_im_jK_{ij}\ge3M\cdot M^2/d$.
+\end{proof}
+
+\section{The inequalities for three lines}\label{sec:computer}
+
+\subsection{Where it is sharp}
+We first consider Proposition~\ref{prop:three}. Let $Z$ be the right side minus the left side. Let $a=K(y,z)$, $b=K(x,z)$, $c=K(x,y)$. The following is checked by hand.
+\begin{enumerate}
+\item If the three lines lie in a plane, then $Z=0$. In this case
+$H_x(y,z)=J(a)+\frac35D(a)-\frac3{10}(D(b)+D(c))$, and the sum over the three lines is $J(a)+J(b)+J(c)$.
+\item If $x$ is perpendicular to $y$ and $z$, then $Z=0$.
+\item Near three perpendicular lines, the terms of first order in $Z$ cancel.
+\item Near two equal lines, and near three equal lines, there are further terms of low order that cancel.
+\end{enumerate}
+So $Z$ has zeros on several faces of its domain, and near them a numerical bound for $Z$ is not enough. We divide by the coordinates that vanish there.
+
+\subsection{The computation}
+By symmetry let $a\le b\le c$. For each sign of $\ip xy\ip yz\ip zx$ the possible triples $(a,b,c)$ form a polytope. It is bounded by the conditions for a spherical triangle, which are linear in the angles. We cut the two polytopes into five simplices, four for the positive and one for the negative sign, and cover these by seven maps from a box, called charts. In a chart, the zero faces of~$Z$ are coordinate faces. The half-angle formulas give $\tan(\frac\pi4(1\pm t))$ for the three projected angles, with a suitable sign for each, as square roots of quotients of sines. After division by the coordinates that vanish, these are analytic. At the line opposite the smallest value $a$, the number $t$ can have both signs, and $\abs t$ is not analytic at~$0$. So on each chart we prove the inequality twice, with $t$ and with $-t$ in place of~$\abs t$. One of the two is what we need. For the negative sign only $t\le0$ occurs. This leaves $13$ cases.
+
+A cube is divided into boxes by halving. On a box each function is represented by a polynomial of degree at most~$4$ in three coordinates, which has $35$ coefficients, and by a bound for the absolute coefficient sum of the error. The coordinates are measured from the center of the box, or from the face of the cube if the box touches one, so that the coefficients that should vanish are exactly zero. The coefficients are integers divided by $2^{64}$. Sums, products, sines, arctangents, square roots and quotients are done with these pairs, with explicit bounds for all errors. For~$Z$ we drop the coefficients that are known to be zero by (i)--(iv), divide by the coordinates that vanish, and accept the box if the constant term exceeds the possible negative contributions of all others. If an exact zero is at a corner or an edge of the box, then the terms are divided in groups by the coordinates that vanish there, and every group has to pass. In one of the $13$ cases a box is also accepted if $t<0$ is certified on it, because $t$ stands for $\abs t$ in this case.
+
+All $13$ cases end with accepted boxes, $6290$ in total. The smallest boxes come from $29$ halvings. The certificate consists only of the shapes of the $13$ binary trees. All numbers are recomputed from the box. This completes the proof of Proposition~\ref{prop:three}.
+
+\subsection{The two other inequalities}
+The inequalities of Proposition~\ref{prop:ends} are sharp in the same places, and the same charts and the same arithmetic prove them. For $G^0$ there are $6432$ boxes, for $G^1$ there are $5518$, and the smallest boxes come from $25$ and $38$ halvings.
+
+\section{Formal verification}\label{sec:lean}
+
+The accompanying repository \cite{repo} contains a proof in Lean~4 \cite{Lean} with Mathlib \cite{mathlib} of the following statements.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+In this paper & In Lean\\
+\midrule
+Proposition~\ref{prop:three} & \texttt{three\_lines}\\
+Proposition~\ref{prop:ends} & \texttt{slack0}, \texttt{slack1}\\
+Theorem~\ref{thm:finite} & \texttt{mixedBound}\\
+Theorem~\ref{thm:finite}, equality implies tightness & \texttt{mixedEquality}\\
+Theorem~\ref{thm:mixed} & \texttt{measureMixedBound}\\
+Theorem~\ref{thm:tight}, frames & \texttt{tightBound}, \texttt{angleBound}\\
+Theorem~\ref{thm:tight}, isotropic measures & \texttt{measureTightBound}, \texttt{measureAngleBound}\\
+Lemma~\ref{lem:power} & \texttt{powerScalar}\\
+Theorem~\ref{thm:power} & \texttt{measurePowerBound}, \texttt{measurePowerEquality}\\
+Theorem~\ref{thm:power}, weighted finite sets & \texttt{powerBound}, \texttt{powerEquality}\\
+Corollary~\ref{cor:all} & \texttt{universalBound}, \texttt{measureUniversalBound}\\
+Theorem~\ref{thm:low} & \texttt{measureLowAngleBound}, \texttt{lowAngleBound}\\
+Theorem~\ref{thm:low}, for $K$, with weights & \texttt{measureLowBound}, \texttt{lowBound}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The statements are in the files \texttt{Statements.lean}, \texttt{PowerStatements.lean} and \texttt{LowStatements.lean}, and for Proposition~\ref{prop:three} in \texttt{ThreeLine.lean}, without proofs. The proofs use only the three standard axioms of Lean. The computation of Section~\ref{sec:computer} is part of the formal proof: each of the $18\,240$ boxes is evaluated by the kernel of Lean, which uses its built-in arithmetic for large integers, and not by compiled code. That an accepted box implies the inequality for real numbers, that the charts cover all triples, and that the dropped coefficients are zero is also proved in Lean. The kernel needs between one and two hours on one core for the boxes.
+
+\section{Open questions}
+\begin{enumerate}
+\item Is \eqref{eq:cont} true for all probability measures in dimensions $d\ge25$? By Theorem~\ref{thm:tight}, a counterexample is not isotropic.
+\item What is in general the largest sum of angles for $N$ lines in $\R^d$ if $d\ge4$, $N>d$ and $d\nmid N$? Here \eqref{eq:conj} is not sharp.
+\item Which measures attain equality in Theorem~\ref{thm:mixed}? They are isotropic: \eqref{eq:strong}, which passes to measures, and \eqref{eq:trace} give $\E D(K(X,Y))=0$ and $\E\ip XY^2=\frac1d$. For finite sets this is part of the formal proof. The strict inequalities in the computation indicate that they are the following. The space $\R^d$ is an orthogonal sum of lines and planes that carry the measure, each part has mass proportional to its dimension, and in each plane the measure on lines is invariant under the quarter turn. We have not formalized this.
+\end{enumerate}
+
+\subsection*{Provenance}
+AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean formalization, searched the literature and wrote the paper. No person has checked the arguments. The literature search was not exhaustive.
+
+\begin{thebibliography}{99}
+\bibitem{BV} C. Bachoc and F. Vallentin, New upper bounds for kissing numbers from semidefinite programming, \emph{J. Amer. Math. Soc.} 21 (2008), 909--924, \href{https://arxiv.org/abs/math/0608426}{arXiv:math/0608426}.
+\bibitem{BCGO} R. Ben-Av, X. Chen, A. Goldberger and K. A. Okoudjou, Fejes T\'oth's angle-sum conjecture for at most seven lines in $\R^3$, with an application to $p$-frame potentials, \href{https://arxiv.org/abs/2612.31643}{arXiv:2612.31643} (2026).
+\bibitem{BM} D. Bilyk and R. W. Matzke, On the Fejes T\'oth problem about the sum of angles between lines, \emph{Proc. Amer. Math. Soc.} 147 (2019), 51--59, \href{https://arxiv.org/abs/1801.07837}{arXiv:1801.07837}.
+\bibitem{CHX} S. Chen, Y. Hu and Z.-F. Xu, \emph{On the Fejes T\'oth problem in dimension three}, December 2026, \url{https://github.com/ZhefengXu/On-the-Fejes-Toth-problem-in-dimension-three}.
+\bibitem{Duncan} D. Duncan, \emph{A dimension-free bound for powers of the projective angle}, December 2026, \href{https://doi.org/10.5281/zenodo.24961768}{doi:10.5281/zenodo.24961768}.
+\bibitem{FT} L. Fejes T\'oth, \"Uber eine Punktverteilung auf der Kugel, \emph{Acta Math. Acad. Sci. Hungar.} 10 (1959), 13--19.
+\bibitem{FVZ} F. Fodor, V. V\'igh and T. Zarn\'ocz, On the angle sum of lines, \emph{Arch. Math. (Basel)} 106 (2016), 91--100.
+\bibitem{GL} D. V. Gorbachev and D. R. Lepetkov, Refinement of the mean angle estimation in the Fejes T\'oth problem, \emph{Chebyshevskii Sb.} 23 (2022), no.~3, 245--248 (in Russian), \href{https://doi.org/10.22405/2226-8383-2022-23-3-245-248}{doi:10.22405/2226-8383-2022-23-3-245-248}.
+\bibitem{LM1} T. Lim and R. J. McCann, On Fejes T\'oth's conjectured maximizer for the sum of angles between lines, \emph{Appl. Math. Optim.} 84 (2021), 3217--3227, \href{https://arxiv.org/abs/2007.08698}{arXiv:2007.08698}.
+\bibitem{LM2} T. Lim and R. J. McCann, Maximizing expected powers of the angle between pairs of points in projective space, \emph{Probab. Theory Related Fields} 184 (2022), 1197--1214, \href{https://arxiv.org/abs/2007.13052}{arXiv:2007.13052}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{Pazienza} N. Biscotti, S. Lazar, L. Pazienza and T. Volpini, \emph{BAINSA Hackathon 2026, Track 3}, September 2026, \url{https://github.com/lorenzopazienza/bainsa-hackathon-2026}.
+\bibitem{Pelteshki} M. Pelteshki and teammates, \emph{Climbing to the frontier}, September 2026, \url{https://github.com/mpelteshki/climbing-to-the-frontier}.
+\bibitem{Petrov} F. Petrov, \emph{Maximum sum of angles between $n$ lines}, MathOverflow, question 173712 (2014), \url{https://mathoverflow.net/questions/173712}.
+\bibitem{repo} S. Premkrishna, \emph{Sums of angles between lines}, paper and Lean proof, \url{https://github.com/ShrishPremkrishna/sum-of-angles}.
+\end{thebibliography}
+\end{document}

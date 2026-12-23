@@ -1,0 +1,28 @@
+# Sums of angles between lines in higher dimensions
+
+Shrish Premkrishna · December 2026
+
+[Paper (PDF)](paper/angles.pdf) · [LaTeX source](paper/angles.tex) · [Lean proof](lean/README.md)
+
+How should one place N lines through the origin so that the sum of the angles between them is as large as possible? Fejes Tóth conjectured in 1959 for three dimensions, and others later for every dimension, that the best choice is the axes of an orthonormal basis, each repeated as evenly as possible.
+In terms of probability measures: the mean angle between two independent random lines in d dimensions should be at most (π/2)(1 − 1/d). **This is still open in general.** Here are four results.
+
+- **Dimensions up to 24.** The bound holds for every measure if d ≤ 24. This is the conjecture in these dimensions for all N divisible by d, and new for 4 ≤ d ≤ 24 as far as we know. For other N > d this does not settle the conjecture.
+- **Tight frames, every d.** The bound holds for every isotropic measure. In particular, the angles between the vectors of a unit-norm tight frame of N vectors sum to at most (π/2)(N² − N²/d) over ordered pairs. This is sharp when d divides N.
+- **Powers of the angle, every d.** For every p ≥ 7/6 and every measure, the mean p-th power of the angle is at most (π/2)^p (1 − 1/d). Equality holds only for an orthonormal basis with equal weights.
+- **All measures, every d.** The mean angle is at most (π/2)(1 − 0.9476/d).
+
+The last three follow from one inequality. Let K = 1 − angle/(π/2). For independent X, Y with the same distribution, the mean of (3/5) K(X,Y) + (2/5) ⟨X,Y⟩² is at least 1/d.
+
+**The proof** is an induction on the dimension by projecting along a line of the configuration. It needs one inequality for three lines, which does not depend on d. A computer checks it with exact integers on 6290 boxes. For dimensions up to 24 there are two more inequalities of this kind, with 11950 boxes.
+
+**What was known.** The conjecture is proved for d = 2 (Fodor, Vígh and Zarnócz 2016; Bilyk and Matzke, [arXiv:1801.07837](https://arxiv.org/abs/1801.07837)) and for d = 3 (Chen, Hu and Xu, [December 2026](https://github.com/ZhefengXu/On-the-Fejes-Toth-problem-in-dimension-three), with Lean; for at most seven lines also Ben-Av, Chen, Goldberger and Okoudjou, [arXiv:2612.31643](https://arxiv.org/abs/2612.31643)).
+For d+1 and d+2 lines in every dimension d, proofs were posted in September 2026 by [Biscotti, Lazar, Pazienza and Volpini](https://github.com/lorenzopazienza/bainsa-hackathon-2026) and by [Pelteshki and teammates](https://github.com/mpelteshki/climbing-to-the-frontier); we have not checked them.
+Bilyk and Matzke have the constant 69/(25π) = 0.8785 in place of 0.9476 for every d.
+The question for powers is due to Lim and McCann ([arXiv:2007.13052](https://arxiv.org/abs/2007.13052)), who, with an appendix by Bilyk, Glazyrin, Matzke, Park and Vlasiuk, settled p ≥ 2 and slightly less. Duncan ([December 2026](https://doi.org/10.5281/zenodo.24961768)) has p ≥ 1.590 for every d ≥ 3, also for complex and quaternionic lines and the Cayley plane, and smaller p in low dimensions.
+
+**What is formal.** Lean proves all of this, including the computation, which its kernel repeats. The statements are in [Statements.lean](lean/AngleSum/Statements.lean), [PowerStatements.lean](lean/AngleSum/PowerStatements.lean) and [LowStatements.lean](lean/AngleSum/LowStatements.lean), without proofs. The table is in Section 6 of the paper.
+
+**Provenance.** AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean formalization, searched the literature and wrote the paper. No person has checked the arguments. The literature search was not exhaustive.
+
+`make pdf` builds the paper, under [CC BY 4.0](LICENSE-PAPER.txt). The code in `lean` is under the [MIT license](lean/LICENSE).

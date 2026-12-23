@@ -1,0 +1,182 @@
+def FejesToth.I : Prop :=
+∀ (x y z : ℝ),
+  |x| ≤ 1 → |y| ≤ 1 → |z| ≤ 1 → 0 ≤ gram x y z → pivot x y z + pivot y z x + pivot z x y ≤ J (K x) + J (K y) + J (K z)
+def FejesToth.K : ℝ → ℝ :=
+fun x => Real.arcsin |x| / h
+@[reducible] def FejesToth.Angles.Space : ℕ → Type :=
+fun d => EuclideanSpace ℝ (Fin d)
+@[reducible] def FejesToth.Angles.Sphere : ℕ → Type :=
+fun d => ↑(Metric.sphere 0 1)
+def FejesToth.Angles.Tight : {d N : ℕ} → (Fin N → Space d) → Prop :=
+fun {d N} x => ∀ (v : Space d), ∑ i, inner ℝ v (x i) ^ 2 = ↑N / ↑d * ‖v‖ ^ 2
+def FejesToth.Angles.Isotropic : {d : ℕ} → MeasureTheory.Measure (Sphere d) → Prop :=
+fun {d} μ => ∀ (v : Space d), ∫ (x : Sphere d), inner ℝ v ↑x ^ 2 ∂μ = ‖v‖ ^ 2 / ↑d
+def FejesToth.Angles.MixedBound : Prop :=
+∀ {d N : ℕ},
+  0 < d →
+    ∀ (x : Fin N → Space d),
+      (∀ (i : Fin N), ‖x i‖ = 1) →
+        ∀ (m : Fin N → ℝ),
+          (∀ (i : Fin N), 0 ≤ m i) →
+            (∑ i, m i) ^ 2 / ↑d ≤
+              ∑ i, ∑ j, m i * m j * (3 / 5 * K (inner ℝ (x i) (x j)) + 2 / 5 * inner ℝ (x i) (x j) ^ 2)
+def FejesToth.Angles.MixedEquality : Prop :=
+∀ {d N : ℕ},
+  0 < d →
+    ∀ (x : Fin N → Space d),
+      (∀ (i : Fin N), ‖x i‖ = 1) →
+        ∀ (m : Fin N → ℝ),
+          (∀ (i : Fin N), 0 ≤ m i) →
+            ∑ i, ∑ j, m i * m j * (3 / 5 * K (inner ℝ (x i) (x j)) + 2 / 5 * inner ℝ (x i) (x j) ^ 2) =
+                (∑ i, m i) ^ 2 / ↑d →
+              (∀ (v : Space d), ∑ i, m i * inner ℝ v (x i) ^ 2 = (∑ i, m i) / ↑d * ‖v‖ ^ 2) ∧
+                ∑ i, ∑ j, m i * m j * K (inner ℝ (x i) (x j)) = (∑ i, m i) ^ 2 / ↑d
+def FejesToth.Angles.TightBound : Prop :=
+∀ {d N : ℕ},
+  0 < d →
+    ∀ (x : Fin N → Space d), (∀ (i : Fin N), ‖x i‖ = 1) → Tight x → ↑N ^ 2 / ↑d ≤ ∑ i, ∑ j, K (inner ℝ (x i) (x j))
+def FejesToth.Angles.AngleBound : Prop :=
+∀ {d N : ℕ},
+  0 < d →
+    ∀ (x : Fin N → Space d),
+      (∀ (i : Fin N), ‖x i‖ = 1) →
+        Tight x → ∑ i, ∑ j, Real.arccos |inner ℝ (x i) (x j)| ≤ Real.pi / 2 * (↑N ^ 2 - ↑N ^ 2 / ↑d)
+def FejesToth.Angles.UniversalBound : Prop :=
+∀ {d N : ℕ},
+  0 < d → ∀ (x : Fin N → Space d), (∀ (i : Fin N), ‖x i‖ = 1) → 0.9476 * ↑N ^ 2 / ↑d ≤ ∑ i, ∑ j, K (inner ℝ (x i) (x j))
+def FejesToth.Angles.MeasureMixedBound : Prop :=
+∀ {d : ℕ},
+  0 < d →
+    ∀ (μ : MeasureTheory.Measure (Sphere d)),
+      MeasureTheory.IsProbabilityMeasure μ →
+        1 / ↑d ≤ ∫ (x : Sphere d), ∫ (y : Sphere d), 3 / 5 * K (inner ℝ ↑x ↑y) + 2 / 5 * inner ℝ ↑x ↑y ^ 2 ∂μ ∂μ
+def FejesToth.Angles.MeasureTightBound : Prop :=
+∀ {d : ℕ},
+  0 < d →
+    ∀ (μ : MeasureTheory.Measure (Sphere d)),
+      MeasureTheory.IsProbabilityMeasure μ →
+        Isotropic μ → 1 / ↑d ≤ ∫ (x : Sphere d), ∫ (y : Sphere d), K (inner ℝ ↑x ↑y) ∂μ ∂μ
+def FejesToth.Angles.MeasureAngleBound : Prop :=
+∀ {d : ℕ},
+  0 < d →
+    ∀ (μ : MeasureTheory.Measure (Sphere d)),
+      MeasureTheory.IsProbabilityMeasure μ →
+        Isotropic μ → ∫ (x : Sphere d), ∫ (y : Sphere d), Real.arccos |inner ℝ ↑x ↑y| ∂μ ∂μ ≤ Real.pi / 2 * (1 - 1 / ↑d)
+def FejesToth.Angles.MeasureUniversalBound : Prop :=
+∀ {d : ℕ},
+  0 < d →
+    ∀ (μ : MeasureTheory.Measure (Sphere d)),
+      MeasureTheory.IsProbabilityMeasure μ → 0.9476 / ↑d ≤ ∫ (x : Sphere d), ∫ (y : Sphere d), K (inner ℝ ↑x ↑y) ∂μ ∂μ
+def FejesToth.Angles.lineAngle : {d : ℕ} → Space d → Space d → ℝ :=
+fun {d} x y => Real.arccos |inner ℝ x y| / (Real.pi / 2)
+def FejesToth.Angles.SameLine : {d : ℕ} → Space d → Space d → Prop :=
+fun {d} x e => x = e ∨ x = -e
+def FejesToth.Angles.PowerScalar : Prop :=
+∀ (p y : ℝ),
+  7 / 6 ≤ p →
+    0 ≤ y →
+      y ≤ 1 →
+        y ^ p ≤ 3 / 5 * y + 2 / 5 * Real.sin (Real.pi * y / 2) ^ 2 ∧
+          (0 < y → y < 1 → y ^ p < 3 / 5 * y + 2 / 5 * Real.sin (Real.pi * y / 2) ^ 2)
+def FejesToth.Angles.PowerBound : Prop :=
+∀ {d N : ℕ} (p : ℝ),
+  0 < d →
+    7 / 6 ≤ p →
+      ∀ (x : Fin N → Space d),
+        (∀ (i : Fin N), ‖x i‖ = 1) →
+          ∀ (m : Fin N → ℝ),
+            (∀ (i : Fin N), 0 ≤ m i) → ∑ i, ∑ j, m i * m j * lineAngle (x i) (x j) ^ p ≤ (∑ i, m i) ^ 2 * (1 - 1 / ↑d)
+def FejesToth.Angles.PowerEquality : Prop :=
+∀ {d N : ℕ} (p : ℝ),
+  0 < d →
+    7 / 6 ≤ p →
+      ∀ (x : Fin N → Space d),
+        (∀ (i : Fin N), ‖x i‖ = 1) →
+          ∀ (m : Fin N → ℝ),
+            (∀ (i : Fin N), 0 ≤ m i) →
+              (∑ i, ∑ j, m i * m j * lineAngle (x i) (x j) ^ p = (∑ i, m i) ^ 2 * (1 - 1 / ↑d) ↔
+                ∃ e,
+                  (∀ (i : Fin N), 0 < m i → ∃ k, SameLine (x i) (e k)) ∧
+                    ∀ (k : Fin d), ∑ i with SameLine (x i) (e k), m i = (∑ i, m i) / ↑d)
+def FejesToth.Angles.MeasurePowerBound : Prop :=
+∀ {d : ℕ} (p : ℝ),
+  0 < d →
+    7 / 6 ≤ p →
+      ∀ (μ : MeasureTheory.Measure (Sphere d)),
+        MeasureTheory.IsProbabilityMeasure μ →
+          ∫ (x : Sphere d), ∫ (y : Sphere d), lineAngle ↑x ↑y ^ p ∂μ ∂μ ≤ 1 - 1 / ↑d
+def FejesToth.Angles.MeasurePowerEquality : Prop :=
+∀ {d : ℕ} (p : ℝ),
+  0 < d →
+    7 / 6 ≤ p →
+      ∀ (μ : MeasureTheory.Measure (Sphere d)),
+        MeasureTheory.IsProbabilityMeasure μ →
+          (∫ (x : Sphere d), ∫ (y : Sphere d), lineAngle ↑x ↑y ^ p ∂μ ∂μ = 1 - 1 / ↑d ↔
+            ∃ e, ∀ (k : Fin d), μ {x | SameLine (↑x) (e k)} = 1 / ↑d)
+def FejesToth.AllMeasures.low : AllMeasures.Endpt :=
+{ f := 1 / 4, g := 1 / 2, rho := 59 / 100, eta := 7 / 50 }
+def FejesToth.AllMeasures.high : AllMeasures.Endpt :=
+{ f := 9 / 10, g := 9 / 110, rho := 329 / 1000, eta := 14 / 25 }
+def FejesToth.AllMeasures.kernel : AllMeasures.Endpt → ℝ → ℝ → ℝ → ℝ :=
+fun p b c r =>
+  have t := Real.arcsin r / h;
+  (1 - r ^ 2) * AllMeasures.even p.f p.g p.A b c +
+        r ^ 2 * (1 / 2 + (AllMeasures.S p.f b c + AllMeasures.P p.f b c) / 2 - p.f / 2 * (D b + D c)) +
+      (1 - p.g) * AllMeasures.ell b * AllMeasures.ell c * (|t| - r ^ 2) +
+    AllMeasures.C p.f b c * ((1 - p.rho) * r + p.rho * t)
+def FejesToth.AllMeasures.Slack : ℝ → Prop :=
+fun s =>
+  ∀ (x y z : ℝ),
+    |x| ≤ 1 →
+      |y| ≤ 1 →
+        |z| ≤ 1 →
+          0 ≤ gram x y z →
+            AllMeasures.pivot s x y z + AllMeasures.pivot s y z x + AllMeasures.pivot s z x y ≤ K x + K y + K z
+def FejesToth.Angles.LowBound : Prop :=
+∀ {d N : ℕ},
+  0 < d →
+    d ≤ 24 →
+      ∀ (x : Fin N → Space d),
+        (∀ (i : Fin N), ‖x i‖ = 1) →
+          ∀ (m : Fin N → ℝ),
+            (∀ (i : Fin N), 0 ≤ m i) → (∑ i, m i) ^ 2 / ↑d ≤ ∑ i, ∑ j, m i * m j * K (inner ℝ (x i) (x j))
+def FejesToth.Angles.LowAngleBound : Prop :=
+∀ {d N : ℕ},
+  0 < d →
+    d ≤ 24 →
+      ∀ (x : Fin N → Space d),
+        (∀ (i : Fin N), ‖x i‖ = 1) → ∑ i, ∑ j, Real.arccos |inner ℝ (x i) (x j)| ≤ Real.pi / 2 * (↑N ^ 2 - ↑N ^ 2 / ↑d)
+def FejesToth.Angles.MeasureLowBound : Prop :=
+∀ {d : ℕ},
+  0 < d →
+    d ≤ 24 →
+      ∀ (μ : MeasureTheory.Measure (Sphere d)),
+        MeasureTheory.IsProbabilityMeasure μ → 1 / ↑d ≤ ∫ (x : Sphere d), ∫ (y : Sphere d), K (inner ℝ ↑x ↑y) ∂μ ∂μ
+def FejesToth.Angles.MeasureLowAngleBound : Prop :=
+∀ {d : ℕ},
+  0 < d →
+    d ≤ 24 →
+      ∀ (μ : MeasureTheory.Measure (Sphere d)),
+        MeasureTheory.IsProbabilityMeasure μ →
+          ∫ (x : Sphere d), ∫ (y : Sphere d), Real.arccos |inner ℝ ↑x ↑y| ∂μ ∂μ ≤ Real.pi / 2 * (1 - 1 / ↑d)
+'FejesToth.three_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.AllMeasures.slack0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.AllMeasures.slack1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.mixedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.mixedEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.tightBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.angleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.universalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.measureMixedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.measureTightBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.measureAngleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.measureUniversalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.powerScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.powerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.powerEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.measurePowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.measurePowerEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.lowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.lowAngleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.measureLowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Angles.measureLowAngleBound' depends on axioms: [propext, Classical.choice, Quot.sound]

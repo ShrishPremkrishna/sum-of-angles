@@ -1,0 +1,62 @@
+"""Write the thirteen files AngleSum/Cover/Cover*.lean from the shapes of the subdivision trees.
+
+    python3 generate_certificate.py [folder]
+"""
+from pathlib import Path
+import sys
+
+# Preorder, most significant bit first. 1 splits, 0 closes the box.
+TREES = {
+    (0, False): 0x1ffd2c9a3932664fa347264b27e279132793263c93931fed28e694731c724cc9fc9b19a4b31e59c63c7252e4c9a718fa52a7264f990e6327271c3e993327253f26933932793267264e6327364a71c4ffc49cc8e31c93f323991e1c8c9f25279c8ce463f94a993e64ce4a7326694e4c9ea4c9f3266993993939327264e63349fcc94e49fb34347eb90e61fae60f187e3c7911f3e89e4467f18723f13c8d0e607e61a3e4e88e607e44f8e88d07d0f30c29e3b09339278e8c53d3264f3919c934a7e949e7233913d3253cc71a29d29cb269694,
+    (0, True): 0x7f2694e4c9e775ba6749932e31c77262e49b252b9dc92c694cec58d26e99d26471dc92e49b14b8e770b1a533b16326e99d261c7724b1a5363b3762c64ba53259ba5325d29939d8b192ec53273a6712a71d8b193e93a5271d28f4ecdd2992e94c966e94c974a64dd2992e94c9a7726e94c974a64b9374a64ba5326e94c974a64e74a4ce94c9f9279c9a53395a534b91b91724f349993ceb4b459b91723722e467726e45c8b93722e4a6e4c9729937264ba5a4ca7c74a3a53a64a762c9da4b9326c99c994,
+    (1, False): 0x1fa4c9f27a5a5364b4a694e53d92d29b25a534a694f3a53299d2993d93ad295a64d32732767264d934e4c9c99a368e3929f27264e539694cb4a79d29393a52a74cc9d4b4c9b29a72654,
+    (1, True): 0x7e4c9dd6e94c974a64add2992e94c9ba5174a2eb74a64ba53256e94c974a64dd28ba51b91723ce4a6724eeb74a64ba53256e94c974a64dd28ba51a766e94c974a64b4dd2992e94c9ba525d294dc93394a7c9c993a53a97264d92e532c9e724e4e52a74b4a76533964cb29b4a7272d299694,
+    (2, False): 0x7f9298f1272653f293e8e52998d29e1d24e7269934cd29f89d264e4e4ca7c728e93a66274b272a6664,
+    (2, True): 0x7e4c9c993cc64e54ca7c9c4e4ca7939352729ca6664,
+    (3, False): 0x1fe4c9c993c99327c9934c9e4c94fe7264a6e4c93f18f8d294da5299c63e31da52c9b4a59338c7931d92c6c93ee4c937264a7e4c9da52c9b4a59338c7c993b4a593694b2727193c63b24d929fc9931e4c9a4f3253c99329f92762e4a6964f294ee58c9d277253a4f34a7929f193c949c9d23638e70c6d26731937264e4ec97264d8b9327939634a74a9dc94e4e97264d2e4c6d29c9cb8c69718,
+    (4, False): 0x7e4c9e64a6c53e4eee7272633938c727649b24dce4e319c9c6393a4c9c77126c93773938c672718e4e4c9b9c9c633938c727264cec936499dc992e49b8c58f4c9ddce4e319c9c63938c6e72718ce4e31c9c634e93273b9c9c633938c72718db9326664e4e31c9c98d3b24d927c9d29a4e94e9994d2d29e7724b92653a94ee4a7272c9964da4e4e5932c9d3932752d29d3934a672694,
+    (4, True): 0x1f9327264f3bb977649b24b89bb24d925932eec9364964dd926c92c977649b24b26ec4d259372eec9364964dd926c92c9977649b24b26ec9364964bba4c964dc992c9774992e26e4c964ddcbbb24d925937649b24b265dd926c92c9ba4d2592ee4c964dc992c9b977264b26e4c964cbb9325937264b25dc992c9b932592ee4c964dc992c99dd264b9326e4c9713a7772ee4c964dc992c9977264b26e4c964bb9325937264b26e5dc992c9b9325932ee4c964dc992c977264b26e3164bb8c593718b26ee5dc992c9b9325932ee4c964dc992c97718b26e3164dcbb93164dc62c997718b26e3164bb8c593718b25dc629b8c4cee4c593718a7c9c993939532c9e7724b929b163a53b9327272d4a65a537253939694cb4a73932752d29d8e4e5a532d29a726b4a5694,
+    (5, False): 0x1ff24c9d0f131f27252e4c9cc58fe4a4fa8f39c744b271d132c71d8934b1c76264ee4c9c9c94d39349f89d29a4e93a53279c993b3139c9a532d29ce4c9c9cb49964,
+    (5, True): 0x7f8632764b4693f0f3b97724b1b117712c6932e25dc4b1a4d2c99dc4b193b92729c94d39349f2749a4e4e4c9e7264eb14e726b4959338d64ac9ce4c9c9cb592b2696b2564,
+    (6, False): 0x1fff967134ce4c39b258ce27cb22727262ce49e4e712c6713f1c9c638e4e31cc3d929a3932726724fcd09e389938e27fc7264f5932c8e4c93d1a38c7f9a64ce4c8e4e31fae4c8e4c9f3932673191cc661e34718b31e9394a719398cc9f314ec5327264fc998e94ca69c993b274a6b2564d8e4d64ac9fc9a5332793264f9392593c99329e7264e393274e4d64ac9a9c9ac9964,
+    (6, True): 0x7e4c9c993ce94ca67264ec9d29ac95936393592b27c99393279c993393274e4d64ac9a9c9ac999954,
+}
+
+
+def leaves(i, pos):
+    bits = iter(bin(TREES[i, pos])[2:])
+
+    def walk(d, p):
+        if next(bits) == '0':
+            yield d, p
+        else:
+            yield from walk(d+1, p)
+            yield from walk(d+1, p+(1 << d))
+    yield from walk(0, 0)
+    assert next(bits, None) is None
+
+
+def cover(i, pos, boxes):
+    name = lambda d, p: f'cover_{i}_{int(pos)}_{d}_{p}'
+
+    def walk(d, p):
+        sign = f'theorem {name(d, p)} : Cover {i} {str(pos).lower()} {d} {p} :='
+        if (d, p) in boxes:
+            yield f'{sign} .leaf (by decide +kernel)'
+        else:
+            yield from walk(d+1, p)
+            yield from walk(d+1, p+(1 << d))
+            yield f'{sign} .split {name(d+1, p)} {name(d+1, p+(1 << d))}'
+    return '\n'.join([
+        'import AngleSum.Checker.CertificateTrial', 'set_option maxRecDepth 8192',
+        'set_option maxHeartbeats 4000000', 'set_option Elab.async false',
+        'namespace Trial', *walk(0, 0), 'end Trial', ''])
+
+
+if __name__ == '__main__':
+    folder = Path(sys.argv[1] if len(sys.argv) > 1 else 'AngleSum/Cover')
+    folder.mkdir(parents=True, exist_ok=True)
+    for i, pos in TREES:
+        boxes = set(leaves(i, pos))
+        (folder / f'Cover{i}{int(pos)}.lean').write_text(cover(i, pos, boxes))
+        print(f'Cover{i}{int(pos)}: {len(boxes)} boxes')
