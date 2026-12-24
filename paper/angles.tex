@@ -22,18 +22,28 @@
 \newcommand{\norm}[1]{\|#1\|}
 \DeclareMathOperator{\sgn}{sgn}
 \DeclareMathOperator{\tr}{tr}
+\newcommand{\sX}{\mathsf X}
+\newcommand{\sR}{\mathsf R}
+\newcommand{\sM}{\mathsf M}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bq}{\mathbf q}
+\newcommand{\bv}{\mathbf v}
+\newcommand{\T}{^{\mathsf T}}
 \renewcommand{\labelenumi}{(\roman{enumi})}
 
 \title{Sums of angles between lines in higher dimensions}
 \author{Shrish Premkrishna}
-\date{December 2026. Version 2}
+\date{December 2026. Version 3}
 \subjclass[2020]{Primary 52C35; Secondary 52A40, 42C15, 31C20}
 \keywords{Fejes T\'oth, sum of angles, lines through the origin, tight frame, isotropic measure, energy, formal proof}
 \thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
 
 \begin{document}
 \begin{abstract}
-Fejes T\'oth conjectured in 1959 for $\R^3$, and others later for $\R^d$, that the sum of the angles between $N$ lines through the origin is largest when the lines are spread evenly over the axes of an orthonormal basis. In terms of measures, the mean angle between two independent random lines in $\R^d$ should be at most $\frac\pi2(1-\frac1d)$. We prove this bound for all probability measures if $d\le24$, and for all isotropic measures in every dimension. The first result is the conjecture in $\R^d$ for all $N$ divisible by $d$ in these dimensions. The second one contains all unit-norm tight frames. Moreover, for every exponent $p\ge\frac76$, every $d$ and every probability measure, the mean $p$-th power of the angle is at most $(\frac\pi2)^p(1-\frac1d)$, with equality only for the uniform measure on an orthonormal basis. For $p=1$ and arbitrary measures in every dimension we get the conjectured bound with $0.9476/d$ in place of $1/d$. For at most $2d$ lines in $\R^d$, for every $d$, the conjecture itself follows from an inequality of Chen, Hu and Xu by averaging over all directions, and we give a second proof, without a computer. The general conjecture remains open. Our proofs are inductions, based on inequalities for three lines. Except for the case of at most $2d$ lines, these are checked by computer. All results have been formally verified in Lean, including the computations.
+Fejes T\'oth conjectured in 1959 for $\R^3$, and others later for $\R^d$, that the sum of the angles between $N$ lines through the origin is largest when the lines are spread evenly over the axes of an orthonormal basis. In terms of measures, the mean angle between two independent random lines in $\R^d$ should be at most $\frac\pi2(1-\frac1d)$. We prove this bound for all probability measures if $d\le75$, and for all isotropic measures in every dimension. The first result is the conjecture in $\R^d$ for all $N$ divisible by $d$ in these dimensions. The second one contains all unit-norm tight frames. Moreover, for every exponent $p\ge\frac76$, every $d$ and every probability measure, the mean $p$-th power of the angle is at most $(\frac\pi2)^p(1-\frac1d)$, with equality only for the uniform measure on an orthonormal basis. For $p=1$ and arbitrary measures in every dimension we get the conjectured bound with $0.9476/d$ in place of $1/d$. For at most $2d$ lines in $\R^d$, for every $d$, the conjecture itself follows from an inequality of Chen, Hu and Xu by averaging over all directions, and we give a second proof, without a computer. The general conjecture remains open. Our proofs are inductions, based on inequalities for three lines. Except for the case of at most $2d$ lines, these are checked by computer. 
+The bound for all measures has been formally verified in Lean for $d\le38$. For $39\le d\le75$ its proof is computer-assisted and not formal. All other results have been formally verified in Lean, including the computations.
 \end{abstract}
 \maketitle
 
@@ -54,11 +64,13 @@ where the sum is over ordered pairs. If \eqref{eq:conj} holds for all $N$ divisi
 and conversely, see Bilyk and Matzke~\cite{BM}. An orthonormal basis with equal weights attains equality. For $p=1$ it is not the only one: in the plane of two basis vectors one may replace half of the mass by a rotated copy.
 
 \subsection*{Known results}
-The case $d=2$ is due to Fodor, V\'igh and Zarn\'ocz \cite{FVZ} and, with several proofs, to Bilyk and Matzke \cite{BM}. The bound \eqref{eq:cont} was known for $d\le3$ only. For $d=3$ the case $N=7$ was settled by Ben-Av, Chen, Goldberger and Okoudjou~\cite{BCGO}, and a proof for all $N$, together with \eqref{eq:cont} and all cases of equality, was given by Chen, Hu and Xu \cite{CHX}, with a formalization in Lean. Eriksson \cite{Eriksson} deposited another proof for $d=3$ and $N\le9$ on December 22, 2026, which we have not checked. For $N=d+1$ and $N=d+2$ in every dimension, proofs were written by two teams \cite{Pelteshki,Pazienza} at a hackathon on September 26, 2026. We have not checked them. On December 22 and 23, 2026 (UTC), Stone \cite{Stone} posted proofs, which we have not checked either, for $N=d+1$ and $N=d+2$ with the cases of equality, for seven lines in $\R^4$, and for all $N$, $d$ and weights if every line has at most two nonzero coordinates in one common orthonormal basis, as well as a reduction of $N=d+k$ for each fixed $k$ to finitely many dimensions, and explicit exponents below $2$ for the powers of the angle considered next. On December 24, 2026, after versions 1 and~2 of this paper, Hornung \cite{Hornung} posted computer-assisted proofs of \eqref{eq:cont} for every measure in dimensions $4\le d\le52$, with all cases of equality, and from it of the conjecture in these dimensions for all sufficiently large~$N$, as well as proofs for $N\le12$ in $\R^4$, for $N\le2d$ in every dimension, and, with a formalization in Lean, for two families of arrangements in every dimension. The repository dates the first of these proofs to December~22. We have not checked them. For $d\ge4$ and general $\mu$ the best published bound that we know of is
+The case $d=2$ is due to Fodor, V\'igh and Zarn\'ocz \cite{FVZ} and, with several proofs, to Bilyk and Matzke \cite{BM}. Before the first version of this paper, proofs of \eqref{eq:cont} were public for $d\le3$ only, as far as we know. For $d=3$ the case $N=7$ was settled by Ben-Av, Chen, Goldberger and Okoudjou~\cite{BCGO}, and a proof for all $N$, together with \eqref{eq:cont} and all cases of equality, was given by Chen, Hu and Xu \cite{CHX}, with a formalization in Lean. Eriksson \cite{Eriksson} deposited another proof for $d=3$ and $N\le9$ on December 22, 2026, which we have not checked. For $N=d+1$ and $N=d+2$ in every dimension, proofs were written by two teams \cite{Pelteshki,Pazienza} at a hackathon on September 26, 2026. We have not checked them. Fujita \cite{Fujita} posted proofs for the same two cases, with the cases of equality, on December 21, 2026, which we have not checked. On December 22 and 23, 2026 (UTC), Stone \cite{Stone} posted proofs, which we have not checked either, for $N=d+1$ and $N=d+2$ with the cases of equality, for seven lines in $\R^4$, and for all $N$, $d$ and weights if every line has at most two nonzero coordinates in one common orthonormal basis, as well as a reduction of $N=d+k$ for each fixed $k$ to finitely many dimensions, and explicit exponents below $2$ for the powers of the angle considered next. On December 24, 2026, after versions 1 and~2 of this paper, Hornung \cite{Hornung} posted computer-assisted proofs of \eqref{eq:cont} for every measure in dimensions $4\le d\le52$, with all cases of equality, and from it of the conjecture in these dimensions for all sufficiently large~$N$, as well as proofs for $N\le12$ in $\R^4$, for $N\le2d$ in every dimension, and, with a formalization in Lean, for two families of arrangements in every dimension. The repository dates the first of these proofs to December~22. We have not checked them. 
+
+For general $\mu$ and every $d$ there are weaker bounds. Bilyk and Matzke \cite{BM} proved
 \[
- \E\,\theta(X,Y)\le\frac\pi2-\frac{69}{50\,d}
+ \E\,\theta(X,Y)\le\frac\pi2-\frac{69}{50\,d}.
 \]
-by Bilyk and Matzke \cite{BM}. In the form of Corollary~\ref{cor:all} below its constant is $\frac{69}{25\pi}=0.8785$. Eriksson \cite{Eriksson2}, in a working paper of December~21, 2026 that we have not checked, has the constant $0.9$ for every~$d$. For $d=3$, Gorbachev and Lepetkov \cite{GL} have the constant $0.9311$, and show that the method used there does not give~$1$.
+In the form of Corollary~\ref{cor:all} below the constant is $\frac{69}{25\pi}=0.8785$. Eriksson \cite{Eriksson2}, in a working paper of December~21, 2026 that we have not checked, has the constant $0.9$ for every~$d$, and in a working paper of December~24, 2026 \cite{Eriksson3}, which we have not checked either, the constant $\frac{71}{25\pi}=0.9040$. For $d=3$, Gorbachev and Lepetkov \cite{GL} have the constant $0.9311$, and show that the method used there does not give~$1$.
 
 Lim and McCann \cite{LM1,LM2} put the conjecture in a family. The question is for which $p$ the mean of $\theta^p$ is maximized by the uniform measure on an orthonormal basis. If this holds for one $p$, then it holds with uniqueness for all larger ones, and so for every $d$ there is a threshold. It is less than~$2$ by \cite{LM2} and its appendix by Bilyk, Glazyrin, Matzke, Park and Vlasiuk. The conjecture \eqref{eq:cont} says that it is~$1$. Duncan \cite{Duncan} proved that in every dimension $d\ge3$ it is at most $1.590$, with smaller values in low dimensions, also for complex and quaternionic lines and for the Cayley plane. Eriksson~\cite{Eriksson2}, in a working paper of December~21, 2026 that we have not checked, proved that it is at most $\frac43$ in every dimension. For the sum of $\theta^p$ over $N$ lines Eriksson also proved that evenly repeated bases are optimal for $p\ge\frac53$, and for $p\ge\frac43$ if $d\mid N$ or $N\ge100d$.
 
@@ -108,13 +120,19 @@ For arbitrary measures in high dimensions we do not settle \eqref{eq:cont}. Theo
  \E K(X,Y)\ge\frac1d-\frac23\,\Bigl\|S-\frac1dI\Bigr\|_F^2 .
 \end{equation}
 
-In low dimensions a refinement of the method gives everything.
+In dimensions up to $75$ a refinement of the method gives \eqref{eq:cont} for all measures.
 
 \begin{theorem}\label{thm:low}
-Let $1\le d\le24$. Then \eqref{eq:cont} holds for every probability measure on $S^{d-1}$, and \eqref{eq:conj} holds for all $N$ and all unit vectors $x_1,\dots,x_N$ in $\R^d$.
+Let $1\le d\le75$. Then \eqref{eq:cont} holds for every probability measure on $S^{d-1}$, and \eqref{eq:conj} holds for all $N$ and all unit vectors $x_1,\dots,x_N$ in $\R^d$.
 \end{theorem}
 
-If $d\mid N$, then this is the conjecture in $\R^d$ for these $N$, as evenly repeated bases attain equality. It is new for $4\le d\le24$, as far as we know. It also implies that for these $d$ and all $p>1$ only the measures in Theorem~\ref{thm:power} maximize the mean of~$\theta^p$, by \cite{LM2} or by the proof of Theorem~\ref{thm:power} with $\eta^p\le\eta$. For $d\nmid N$ the bound \eqref{eq:conj} is not sharp. So this theorem does not settle the conjecture if $N>d$ and $d\nmid N$.
+\noindent\emph{Status of the proof.} There are two parts.
+\begin{enumerate}
+\item For $d\le38$ the theorem is formally verified in Lean.
+\item For $39\le d\le75$ it is not. The proof in Section~\ref{sec:low} is complete, but it uses two computations outside of Lean: one inequality for three lines, checked with interval arithmetic, and the positivity of some small matrices, checked with rational numbers.
+\end{enumerate}
+
+If $d\mid N$, then the theorem is the conjecture in $\R^d$ for these $N$, as evenly repeated bases attain equality. For $4\le d\le24$ it was in the first version of this paper. For $25\le d\le52$ the bound was first made public by Hornung~\cite{Hornung}; we found it independently. For $53\le d\le75$ it is new, as far as we know. The theorem also implies that for $d\le75$ and all $p>1$ only the measures in Theorem~\ref{thm:power} maximize the mean of~$\theta^p$, by \cite{LM2} or by the proof of Theorem~\ref{thm:power} with $\eta^p\le\eta$. For $4\le d\le52$ this consequence is also stated in~\cite{Hornung}. For $d\nmid N$ the bound \eqref{eq:conj} is not sharp. So this theorem does not settle the conjecture if $N>d$ and $d\nmid N$. For measures in dimensions $d\ge76$ the conjecture is open.
 
 \subsection*{At most $2d$ lines}
 For $N\le2d$ the conjecture is true in every dimension. This follows from the work of Chen, Hu and Xu \cite{CHX}: for $d=3$ an inequality is proved there for every direction and every integer $k\ge0$, and averaged over all directions. For $k=1$ the proof of the inequality does not use the dimension, and the average over the directions in $\R^d$ is the following bound. We give the details in Section~\ref{sec:chx}.
@@ -127,12 +145,12 @@ Let $x_1,\dots,x_N$ be unit vectors in $\R^d$, $d\ge1$. Then
 If $N\le2d$, then $\sum_{i<j}\theta(x_i,x_j)$ is at most the value for the repeated basis $e_1,\dots,e_d,e_1,\dots,e_{N-d}$, or $e_1,\dots,e_N$ if $N\le d$. For $d\le N\le2d$ this value is $\frac\pi2\bigl(\binom N2-(N-d)\bigr)$.
 \end{theorem}
 
-The first bound implies the one of Glazyrin and Park, since $\frac2\pi\arcsin s\le s$ for $0\le s\le1$. For $N>2d$ it is still true, but smaller than what is conjectured. The cases $N=d+1$ and $N=d+2$ are in \cite{Pelteshki,Pazienza,Stone}, and $(d,N)=(4,7)$ is in~\cite{Stone}. For each fixed $k\ge3$, Stone also reduced the cases $N=d+k$ with $d\ge k$, which are the cases $N\le2d$ of excess $k$, to finitely many dimensions~\cite{Stone}. Theorem~\ref{thm:many} covers all of them. For the other $N$ with $d+3\le N\le2d$ and $d\ge4$ we have not found a proof in the literature, apart from $N=2d\le48$ in the first version of this paper. As a goal the statement is older: the first bound, with the rank of $x_1,\dots,x_N$ in place of $d$, is proposed as a next step in~\cite{Pelteshki}, with the remark that it is the conjecture for $d<N\le2d$, and in~\cite{Pazienza} the case $N\le2d$ is reduced to a statement about the graph of the pairs that are not perpendicular, which is left open. In Section~\ref{sec:many} we give a second proof of Theorem~\ref{thm:many}, by induction, which does not use the inequality of~\cite{CHX}. The repeated basis is not the only maximizer: three lines in a plane at angles of $60^\circ$ have the same sum as three axes $e_1,e_2,e_1$.
+The first bound implies the one of Glazyrin and Park, since $\frac2\pi\arcsin s\le s$ for $0\le s\le1$. For $N>2d$ it is still true, but smaller than what is conjectured. The cases $N=d+1$ and $N=d+2$ are in \cite{Pelteshki,Pazienza,Fujita,Stone}, and $(d,N)=(4,7)$ is in~\cite{Stone}. For each fixed $k\ge3$, Stone also reduced the cases $N=d+k$ with $d\ge k$, which are the cases $N\le2d$ of excess $k$, to finitely many dimensions~\cite{Stone}. Theorem~\ref{thm:many} covers all of them. For the other $N$ with $d+3\le N\le2d$ and $d\ge4$ we have not found a proof in the literature, apart from $N=2d\le48$ in the first version of this paper. As a goal the statement is older: the first bound, with the rank of $x_1,\dots,x_N$ in place of $d$, is proposed as a next step in~\cite{Pelteshki}, with the remark that it is the conjecture for $d<N\le2d$, and in~\cite{Pazienza} the case $N\le2d$ is reduced to a statement about the graph of the pairs that are not perpendicular, which is left open. In Section~\ref{sec:many} we give a second proof of Theorem~\ref{thm:many}, by induction, which does not use the inequality of~\cite{CHX}. The repeated basis is not the only maximizer: three lines in a plane at angles of $60^\circ$ have the same sum as three axes $e_1,e_2,e_1$.
 
-This is the second version of this paper. Theorem~\ref{thm:many} and Section~\ref{sec:many} are new.
+This is the third version of this paper. In the first two, Theorem~\ref{thm:low} was stated for $d\le24$. New are the dimensions from $25$ on, with Sections~\ref{sec:rows} to~\ref{sec:high} and Appendix~\ref{sec:app}. Theorem~\ref{thm:many} and Section~\ref{sec:many} were new in the second version.
 
 \subsection*{The method}
-Chen, Hu and Xu \cite{CHX} average an inequality over all directions and project along each of them. Duncan \cite{Duncan} uses a third point of the configuration. We project along the lines of the configuration and use the result as an induction on the dimension. The projections of the other lines get weights, and the bound in dimension $d-1$ is applied to them. What is needed for this is one inequality for three lines, Proposition~\ref{prop:three}. It does not contain~$d$, because three lines span at most three dimensions. For three-point bounds see Bachoc and Vallentin~\cite{BV}. The three-line inequality is an equality for all planar triples and for all triples with a line perpendicular to the other two. We prove it by a computation with exact integers on $6290$ boxes. For Theorem~\ref{thm:low} the inequality for three lines depends on~$d$. But it depends on a parameter in an affine way, and so it suffices to check it at the two ends. The second proof of Theorem~\ref{thm:many} is an induction on the number of lines. The inequality for three lines in it is proved without a computer.
+Chen, Hu and Xu \cite{CHX} average an inequality over all directions and project along each of them. Duncan \cite{Duncan} uses a third point of the configuration. We project along the lines of the configuration and use the result as an induction on the dimension. The projections of the other lines get weights, and the bound in dimension $d-1$ is applied to them. What is needed for this is one inequality for three lines, Proposition~\ref{prop:three}. It does not contain~$d$, because three lines span at most three dimensions. For three-point bounds see Bachoc and Vallentin~\cite{BV}. The three-line inequality is an equality for all planar triples and for all triples with a line perpendicular to the other two. We prove it by a computation with exact integers on $6290$ boxes. For Theorem~\ref{thm:low} the inequality for three lines depends on~$d$. But it depends on its parameters in an affine way. So it suffices to check it for $d=3$ and $d=24$, which gives all dimensions between them, and once more for $d=75$. The second proof of Theorem~\ref{thm:many} is an induction on the number of lines. The inequality for three lines in it is proved without a computer.
 
 \section{Consequences of Theorem~\ref{thm:mixed}}
 
@@ -290,7 +308,7 @@ Apply Theorem~\ref{thm:finite} with equal weights to $N$ independent samples of 
 If we expand the square in \eqref{eq:strong}, we get $\sum m_im_j\bigl[Q+(\frac35+\frac6{5d})D\bigr](K_{ij})\ge\frac{M^2}d$. For $d=3$ the function in brackets is $Q+D=K$. So the argument contains another proof of \eqref{eq:cont} for $d=3$, which is due to Chen, Hu and Xu~\cite{CHX}. For $d=2$ it is $Q+\frac65D=\frac65K-\frac15Q$, and \eqref{eq:cont} follows with~\eqref{eq:trace}.
 \end{remark}
 
-\section{All measures in dimensions up to 24}\label{sec:low}
+\section{All measures in dimensions up to 75}\label{sec:low}
 
 \subsection{A family of kernels}
 Now the target is $K$ itself. For parameters $f,g,\rho,\eta$ put $A=\frac{f^2}4-fg-\frac{g^2}4-\eta$ and $\ell(b)=1-b-\frac{11}{20}D(b)$, which is nonnegative as in~\eqref{eq:l}. With $b,c,r,t$ as before, $D=D(b)$ and $D'=D(c)$, let
@@ -319,8 +337,8 @@ For $i\in\{0,1\}$ and all unit vectors $x,y,z$,
 \end{proposition}
 This is proved by computer, see Section~\ref{sec:computer}. It implies the same inequality for $G^s=(1-s)G^0+sG^1$ with $0\le s\le1$. Let $f,g,A$ be the same convex combinations of their values at the ends. Apart from the last term, $G^s$ has the form above with these parameters and with $\eta=\frac{f^2}4-fg-\frac{g^2}4-A$, since $w_f$ is affine in~$f$. The last term is a convex combination of terms that are covered by Lemma~\ref{lem:pos}.
 
-\subsection{Induction}
-\begin{proof}[Proof of Theorem~\ref{thm:low}]
+\subsection{Dimensions up to 24}
+\begin{proof}[Proof of Theorem~\ref{thm:low} for $d\le24$]
 As in Section~3 it is enough to show $\sum m_im_jK_{ij}\ge M^2/d$ for finite sets with weights $m_i\ge0$. For $d=1$ this is clear, and for $d=2$ it is in Remark~\ref{rem:three}. Let $3\le d\le24$ and $n=d-1$. We choose $s$ such that
 \begin{equation}\label{eq:fg}
  (n-1)g=2f,\qquad\text{that is,}\qquad s=\frac{55(n-2)}{143+46(n-1)}\in[0,1].
@@ -349,6 +367,186 @@ Fix $x=x_i$ and sum over $y=x_j$ and $z=x_k$ with the weights $m_jm_k$. The firs
 for all real $c_j$ that vanish if $x_j=\pm x_i$, by~\eqref{eq:trace} in $x_i^\perp$ for signed weights. Here we use $j(1)=D(1)=0$. The other terms are nonnegative by Lemma~\ref{lem:pos}. Hence $\sum_{j,k}m_jm_kG^s_{x_i}(x_j,x_k)\ge M^2/d$ for every~$i$. If we sum the inequality of Proposition~\ref{prop:ends} for $G^s$ over all triples with weights, we get $3M\sum m_im_jK_{ij}\ge3M\cdot M^2/d$.
 \end{proof}
 
+\subsection{A larger family}\label{sec:rows}
+The kernel $G^1$ belongs to $d=24$. We now put it into a larger family, which has another member for $d=75$. The new functions in it bend sharply near $0$ and~$1$. Let
+\[
+ \delta=\tfrac3{100},\qquad\sigma(b)=\frac{\delta\,b(1-b)}{b(1-b)+\delta(1+\delta)}\qquad(0\le b\le1),
+\]
+and
+\[
+ \bp(b)=\begin{pmatrix}D(b)\\ \cos3\pi b-\cos\pi b\\ (1-2b)\,\sigma(b)\end{pmatrix},\qquad
+ \bq(b)=\begin{pmatrix}b(1-b)\\ \sin\pi b\\ \sigma(b)\end{pmatrix}.
+\]
+These functions vanish at $0$ and at~$1$, and $\bp(1-b)=-\bp(b)$, $\bq(1-b)=\bq(b)$. We also need the kernels
+\[
+ \cB(b,c)=\tfrac12\bigl(\abs{1-b-c}-\abs{b-c}\bigr)-2\bigl(b-\tfrac12\bigr)\bigl(c-\tfrac12\bigr),\qquad
+ \cS(b,c)=\min(b,1-b,c,1-c).
+\]
+
+A \emph{row} consists of numbers $f>0$, $0<g<1$ and $a$, symmetric $3\times3$ matrices $\sX$ and $\sR$, and finitely many pairs of a number $\omega_i>0$ and a vector $\bv_i\in\R^3$ with $\sum_i\omega_i=1-g$. For a row let
+\begin{gather*}
+ \chi=2f(1+f)+\tfrac12f(f+g),\qquad A=\tfrac{f^2}4-fg-\tfrac{g^2}4-\chi-\sX_{11},\\
+ \lambda_i(b)=1-b-\bv_i\T\bp(b),\qquad W(b,c)=\sum_i\omega_i\lambda_i(b)\lambda_i(c),\\
+ \Gamma_3(b,c)=a\,\cS(b,c)+\bq(b)\T\sR\,\bq(c),
+\end{gather*}
+and let $\sX^\circ$ be the matrix $\sX$ with $0$ in place of $\sX_{11}$. We use $w_f$ and $C_f$ for all $f>0$, with the same formulas as before. The identities for them in the proof of Lemma~\ref{lem:pos} hold for every~$f$. With $b,c,r,t$ and $D,D'$ as before we define
+\begin{align*}
+ G_x(y,z)={}&(1-r^2)\bigl[bc+\tfrac g2(D+D')+\tfrac{f-g}2(bD'+cD)+A\,DD'-\bp(b)\T\sX^\circ\bp(c)\bigr]\\
+ &+r^2\bigl[\tfrac12+\tfrac12\bigl(w_f(1-\abs{b-c})+w_f(\abs{1-b-c})\bigr)-\tfrac f2(D+D')\bigr]\\
+ &+W(b,c)\,(\abs t-r^2)+C_f(b,c)\,r+\Gamma_3(b,c)\,(t-r).
+\end{align*}
+Table~\ref{tab:rows} contains two rows. We say that a row belongs to the dimension $d$ if $(d-2)g=2f$. The first one belongs to $d=24$. Its kernel is~$G^1$, because $C_f(b,c)=(1+f)\,\cS(b,c)-\frac f2\sin\pi b\sin\pi c$ by the proof of Lemma~\ref{lem:pos}, and $\sX_{11}=\eta-\chi$. The second one belongs to $d=75$.
+
+\begin{table}[ht]
+\centering
+\caption{The two rows. The numbers are exact. The matrices are symmetric, and entries that are not given are~$0$. The last $\omega_i$ of each row is $1-g$ minus the others.}\label{tab:rows}
+\begin{tabular}{lcc}
+\toprule
+ & $d=24$ & $d=75$\\
+\midrule
+$f$ & $9/10$ & $1.05$\\
+$g$ & $9/110$ & $21/730$\\
+$a$ & $0.6251$ & $0.478563$\\
+\midrule
+$\sX_{11},\ \sX_{12},\ \sX_{13}$ & $-908/275,\ 0,\ 0$ & $-5.239537,\ -0.074835,\ 1.312878$\\
+$\sX_{22},\ \sX_{23},\ \sX_{33}$ & $0,\ 0,\ 0$ & $-0.007106,\ 0.216453,\ -1.136105$\\
+\midrule
+$\sR_{11},\ \sR_{12},\ \sR_{13}$ & $0,\ 0,\ 0$ & $1340.941017,\ -327.192895,\ -454.317627$\\
+$\sR_{22},\ \sR_{23},\ \sR_{33}$ & $-0.14805,\ 0,\ 0$ & $80.191561,\ 104.162222,\ 209.577317$\\
+\midrule
+$\omega_1$; \ $\bv_1$ & $1-g$; \ $(0.55,\,0,\,0)$ & $0.058812$; \ $(-0.844375,\,-0.068331,\,1)$\\
+$\omega_2$; \ $\bv_2$ & & $0.394186$; \ $(0.635535,\,-0.016954,\,1)$\\
+$\omega_3$; \ $\bv_3$ & & the rest; \ $(1,\,-0.058485,\,-1.532461)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:high}
+For the second row in Table~\ref{tab:rows} and all unit vectors $x,y,z$,
+\[
+ G_x(y,z)+G_y(z,x)+G_z(x,y)\le K(y,z)+K(z,x)+K(x,y).
+\]
+\end{proposition}
+This is proved by computer with interval arithmetic, see Appendix~\ref{sec:app}. It is not verified in Lean. For the first row the inequality is a part of Proposition~\ref{prop:ends}, which is verified in Lean.
+
+Let $x,y,z$ be fixed. Then $G_x(y,z)$ is an affine function of $f$, $g$, $A$, $a$, $\sX^\circ$, $\sR$ and~$W$, since $w_f$ and $C_f$ are affine in~$f$. For $0\le s\le1$ we define the \emph{mixture} of the two rows. We take the convex combinations of $f,g,A,a,\sX^\circ,\sR$ with the weights $1-s$ and $s$. We take the pairs $((1-s)\omega_i,\bv_i)$ of the first row together with the pairs $(s\omega_i,\bv_i)$ of the second, so that $W$ is the convex combination too. And we determine $\sX_{11}$ from $A$, $f$ and $g$. Pairs with the weight~$0$ are left out. This is again a row. By Propositions~\ref{prop:ends} and~\ref{prop:high} it satisfies the same inequality for three lines.
+
+Let $25\le d\le75$. The number $2f-(d-2)g$ is affine in $s$. It is negative for $s=0$, and nonnegative for $s=1$. So there is exactly one $s=s(d)\in[0,1]$ for which the mixture belongs to the dimension~$d$. It is rational. For example $s(25)=0.0538\dots$, $s(50)=0.7473\dots$ and $s(75)=1$.
+
+\subsection{Positivity}
+For the larger family we need a stronger form of Lemma~\ref{lem:pos}. Let
+\[
+ \sM_\bp=\frac12\int_0^1\bp'(b)\,\bp'(b)\T\,db,\qquad \sM_\bq=\frac12\int_0^1\bq'(b)\,\bq'(b)\T\,db .
+\]
+These matrices are positive definite, because the three derivatives are linearly independent in both cases.
+
+\begin{lemma}\label{lem:gram}
+Let $\alpha\ge0$, let $\sM$ be a symmetric $3\times3$ matrix and $b_1,\dots,b_N\in[0,1]$.
+\begin{enumerate}
+\item If $\sM+\alpha\sM_\bp^{-1}$ is positive semidefinite, then so is the matrix with the entries $\alpha\,\cB(b_j,b_k)+\bp(b_j)\T\sM\,\bp(b_k)$.
+\item If $\sM+\alpha\sM_\bq^{-1}$ is positive semidefinite, then so is the matrix with the entries $\alpha\,\cS(b_j,b_k)+\bq(b_j)\T\sM\,\bq(b_k)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We use $L^2(0,\frac12)$ and the functions $\varphi_b$ and $\beta_b$ from the proof of Lemma~\ref{lem:pos}.
+
+(i) We have $\ip{\varphi_b}{\varphi_c}=\frac12(\abs{1-b-c}-\abs{b-c})$, $\ip{\varphi_b}1=b-\frac12$ and $\ip11=\frac12$. So $\cB(b,c)=\ip{\varphi_b^\circ}{\varphi_c^\circ}$, where $\varphi_b^\circ=\varphi_b-2(b-\frac12)$ is the part of $\varphi_b$ that is orthogonal to the constants. Let $P_i(s)=\bp_i'(\frac12+s)$. As $\bp_i(\frac12)=0$ and $\bp_i(1-b)=-\bp_i(b)$, we have $\bp_i(b)=\ip{\varphi_b}{P_i}$. Moreover $\ip1{P_i}=\bp_i(1)=0$, and so $\bp_i(b)=\ip{\varphi_b^\circ}{P_i}$. The Gram matrix of $P_1,P_2,P_3$ is $\sM_\bp$, because $\bp_i'(1-b)=\bp_i'(b)$. Let $m\in\R^N$, $g=\sum_jm_j\varphi_{b_j}^\circ$ and $y=(\ip g{P_i})_i=\sum_jm_j\bp(b_j)$. The projection of $g$ to the span of the $P_i$ has the squared norm $y\T\sM_\bp^{-1}y$. Hence
+\[
+ \sum_{j,k}m_jm_k\bigl(\alpha\,\cB(b_j,b_k)+\bp(b_j)\T\sM\,\bp(b_k)\bigr)=\alpha\norm g^2+y\T\sM y\ge y\T\bigl(\alpha\sM_\bp^{-1}+\sM\bigr)y\ge0 .
+\]
+
+(ii) We have $\ip{\beta_b}{\beta_c}=\cS(b,c)$, and $\bq_i(b)=\ip{\beta_b}{Q_i}$ with $Q_i(s)=\bq_i'(s)$, because $\bq_i(0)=0$ and $\bq_i(1-b)=\bq_i(b)$. The Gram matrix of the $Q_i$ is $\sM_\bq$. The rest is the same.
+\end{proof}
+
+\begin{lemma}\label{lem:lambda}
+For both rows in Table~\ref{tab:rows} all $\lambda_i$ are nonnegative on $[0,1]$. Hence this is true for all mixtures.
+\end{lemma}
+\begin{proof}
+For the first row $\lambda_1=\ell$. For the second row let $b<1$ and $t=1-b$. Then
+\[
+ \frac{\lambda_i(b)}t=1+\frac{\bv_i\T\bp(t)}t ,
+\]
+and we show that this is positive. We use the following bounds for $\bp_1=D$, for $\bp_2(t)=-4\cos\pi t\sin^2\pi t$ and for~$\bp_3$.
+
+Let $0<t\le\frac12$. Then $0\le\bp_1(t)\le t$, $\bp_2(t)\le0$ and $\bp_3(t)\ge0$. So the expression is more than $1-0.85$ for $i=1$, and at least $1$ for $i=2$. For $i=3$ it is at least $1+\bp_1(t)/t-1.533\,\bp_3(t)/t$. The quotient
+\[
+ \frac{\bp_3(t)}t=\frac{(1-2t)(1-t)\,\delta}{t(1-t)+\delta(1+\delta)}
+\]
+decreases. It is less than $0.56$ for $t\ge\frac1{50}$, which is enough because $1.533\cdot0.56<1$. For $t\le\frac1{50}$ it is at most $\frac1{1+\delta}<0.971$, and $\bp_1(t)/t\ge1-\frac{\pi^2}4t>0.95$. So the expression is more than $1+0.95-1.533\cdot0.971>0.4$.
+
+Let $\frac12\le t\le1$. Then $-0.139\,t\le\bp_1(t)\le0$ by the proof of Corollary~\ref{cor:all}. We have $0\le\bp_2(t)\le\frac8{3\sqrt3}<1.54$, and so $\bp_2(t)/t\le3.08$. And $0\ge\bp_3(t)/t\ge-\delta/t\ge-0.06$. So the expression is at least $1-0.069\cdot3.08-0.06$ for $i=1$, at least $1-0.64\cdot0.139-0.017\cdot3.08-0.06$ for $i=2$, and at least $1-0.139-0.059\cdot3.08$ for $i=3$. All these numbers are more than~$0.6$.
+\end{proof}
+
+Now let a row belong to the dimension $d=n+1$, that is, $(n-1)g=2f$. Put
+\begin{gather*}
+ u(b)=b+\tfrac f2D(b),\qquad\mu=\tfrac{3f+g}2,\qquad h(b)=1-b-\mu D(b),\\
+ \mathsf E_1=\operatorname{diag}(1,0,0),\qquad\mathsf E_2=\operatorname{diag}(0,1,0)
+\end{gather*}
+and
+\begin{align*}
+ \Gamma_0(b,c)&=\tfrac{1+f}n\,\cB(b,c)-\bp(b)\T\bigl((1-\tfrac1n)\sX+\chi\mathsf E_1\bigr)\bp(c),\\
+ \Gamma_1(b,c)&=(1+f-a)\,\cS(b,c)-\bq(b)\T\bigl(\sR+\tfrac f2\mathsf E_2\bigr)\bq(c),\\
+ \Gamma_2(b,c)&=h(b)h(c)-W(b,c)+(1+f)\,\cB(b,c)+\bp(b)\T\sX\,\bp(c).
+\end{align*}
+With $u=u(b)$ and $u'=u(c)$ we have
+\begin{equation}\label{eq:split}
+\begin{split}
+ G_x(y,z)={}&uu'+\frac{(1-u)(1-u')}n+W(b,c)\Bigl(\abs t-\frac1n\Bigr)+\Gamma_2(b,c)\Bigl(r^2-\frac1n\Bigr)\\
+ &+\Gamma_0(b,c)+\Gamma_1(b,c)\,r+\Gamma_3(b,c)\,t .
+\end{split}
+\end{equation}
+To see this, one inserts
+\[
+ \tfrac12\bigl(w_f(1-\abs{b-c})+w_f(\abs{1-b-c})\bigr)=(1+f)\ip{\varphi_b}{\varphi_c}-\tfrac f2\cos\pi b\cos\pi c
+\]
+from the proof of Lemma~\ref{lem:pos} and $\cos\pi b=2D(b)-2b+1$, and compares the coefficients of $1,r,t,r^2,\abs t$. For $r$, $t$ and $\abs t$ this is immediate. For $1$ and $r^2$ it is an identity between polynomials in $b$, $c$, $\cB(b,c)$ and the components of $\bp(b)$ and $\bp(c)$, if $f$ is replaced by $\frac{(n-1)g}2$.
+
+\begin{lemma}\label{lem:matrices}
+Let $25\le d\le75$ and $n=d-1$, and take the mixture that belongs to~$d$. Then $0\le a\le1+f$, and the following matrices are positive definite:
+\begin{align*}
+ &\tfrac{1+f}n\,\sM_\bp^{-1}-(1-\tfrac1n)\sX-\chi\mathsf E_1, &
+ &(1+f-a)\,\sM_\bq^{-1}-\sR-\tfrac f2\mathsf E_2, &
+ &\sR+a\,\sM_\bq^{-1},
+\end{align*}
+and the $4\times4$ matrix
+\[
+ \begin{pmatrix} g & \mathbf z\T\\ \mathbf z & (1+f)\sM_\bp^{-1}+\sX+\mu^2\mathsf E_1-\sum_i\omega_i\bv_i\bv_i\T\end{pmatrix},\qquad
+ \mathbf z=\sum_i\omega_i\bv_i-\mu\begin{pmatrix}1\\0\\0\end{pmatrix}.
+\]
+Hence for all $b_1,\dots,b_N\in[0,1]$ the four matrices $\bigl(\Gamma_i(b_j,b_k)\bigr)_{j,k}$, $i=0,1,2,3$, are positive semidefinite.
+\end{lemma}
+\begin{proof}
+The last statement follows from the first one. For $\Gamma_0$, $\Gamma_1$ and $\Gamma_3$ this is Lemma~\ref{lem:gram}. As $\sum\omega_i=1-g$, we have
+\begin{multline*}
+ \Gamma_2(b,c)=g\,(1-b)(1-c)+(1-b)\,\mathbf z\T\bp(c)+(1-c)\,\mathbf z\T\bp(b)\\
+ +\bp(b)\T\Bigl(\sX+\mu^2\mathsf E_1-\sum_i\omega_i\bv_i\bv_i\T\Bigr)\bp(c)+(1+f)\,\cB(b,c).
+\end{multline*}
+By the proof of Lemma~\ref{lem:gram}, the quadratic form of $\Gamma_2$ at $m\in\R^N$ is at least the quadratic form of the $4\times4$ matrix at the vector with the components $\sum m_j(1-b_j)$ and $\sum m_j\bp(b_j)$.
+
+The first statement is a finite computation, which the program \texttt{matrices.py} in \cite{repo} does with rational numbers. The entries of $\sM_\bp$ and $\sM_\bq$ are enclosed in the following way. Let $x=b-\frac12$, $\kappa=\frac12+\delta$, $\varepsilon=\delta(1+\delta)$ and $v=\kappa^2-x^2=b(1-b)+\varepsilon$. Then $\sigma=\delta(1-\varepsilon/v)$ and $\bp_3=-2x\sigma$. So the integrals of $\sigma'^2$ and $\bp_3'^2$ are combinations of $V_m=\int_0^1v^{-m}db$ for $m\le4$, and
+\[
+ V_1=\frac1\kappa\log\frac{1+\delta}\delta,\qquad V_{m+1}=\frac{\varepsilon^{-m}+(2m-1)V_m}{2m\kappa^2}.
+\]
+The other entries that contain $\sigma$ become, after one integration by parts, integrals of $\sigma$ and $\bp_3$ against $1$, $\sin\pi b$, $\cos\pi b$ and $\cos3\pi b$. The power series of these functions in $x$ turn them into alternating series with the numbers $\int_0^1x^{2j}v^{-1}db$. The remaining six entries are $\frac{\pi^2}{16}-\frac12$, $-\frac{\pi^2}8$, $\frac{5\pi^2}2$ and $\frac16$, $\frac2\pi$, $\frac{\pi^2}4$. The numbers $\pi$, $\log2$ and the other logarithm and all alternating series are enclosed between partial sums. The entries are known in this way with errors below $10^{-74}$, and to nine digits
+\begin{gather*}
+ \sM_\bp\approx\begin{pmatrix}0.116850275&-1.233700550&0.020905104\\ \cdot&24.674011003&-0.068074704\\ \cdot&\cdot&0.008868445\end{pmatrix},\\
+ \sM_\bq\approx\begin{pmatrix}0.166666667&0.636619772&0.023815132\\ \cdot&2.467401100&0.080642817\\ \cdot&\cdot&0.009388600\end{pmatrix}.
+\end{gather*}
+For each of the $51$ dimensions the program computes $s(d)$, the mixture and the leading minors of the four matrices as intervals with rational ends. All lower ends are positive. The smallest margin is at $d=75$, where the pivots in Gaussian elimination are still at least $10^{-5}$.
+\end{proof}
+
+\subsection{Dimensions 25 to 75}\label{sec:high}
+\begin{proof}[Proof of Theorem~\ref{thm:low} for $d\ge25$]
+We show $\sum m_im_jK_{ij}\ge M^2/d$ for finite sets with weights $m_i\ge0$ and $M=\sum m_i$, by induction on~$d$. This is known for $d=24$. Let $25\le d\le75$ and $n=d-1$, and take the mixture that belongs to~$d$. Fix $x=x_i$, and sum \eqref{eq:split} over $y=x_j$ and $z=x_k$ with the weights $m_jm_k$, with $b=K_{ij}$ and $c=K_{ik}$.
+
+The first two terms give at least $M^2/(n+1)=M^2/d$ by the Cauchy--Schwarz inequality. For every $\nu$ the term with $\omega_\nu\lambda_\nu(b)\lambda_\nu(c)(\abs t-\frac1n)$ gives a nonnegative number. This is the induction hypothesis in $x_i^\perp$ with the weights $m_j\lambda_\nu(K_{ij})$, which are nonnegative by Lemma~\ref{lem:lambda} and vanish if $x_j=\pm x_i$. The matrices $(r_{jk})$ and $(\frac2\pi\arcsin r_{jk})$ are positive semidefinite, as in the proof of Lemma~\ref{lem:pos}. So is the matrix $(r_{jk}^2-\frac1n)$, if we restrict it to the $j,k$ with $x_j,x_k\ne\pm x_i$, by \eqref{eq:trace} in $x_i^\perp$ for signed weights. The other $j$ do not matter for it, because $\Gamma_2(b,c)=0$ if $b$ or $c$ is~$1$. Hence the terms with $\Gamma_0,\Gamma_1,\Gamma_2,\Gamma_3$ give nonnegative numbers by Lemma~\ref{lem:matrices} and Schur's product theorem.
+
+So $\sum_{j,k}m_jm_kG_{x_i}(x_j,x_k)\ge M^2/d$ for every~$i$. The inequality for three lines holds for the mixture. If we sum it over all triples with the weights $m_im_jm_k$, we get $3M\sum m_im_jK_{ij}\ge3M\cdot M^2/d$.
+\end{proof}
+
+The step to the dimension $d$ uses the bound in dimension $d-1$ for all measures, and nothing else about them. In our numerical experiments we found no inequality of this form for dimensions above about~$80$. So for large $d$ another idea seems to be necessary. We do not prove this here.
+
+
 \section{The inequalities for three lines}\label{sec:computer}
 
 \subsection{Where it is sharp}
@@ -371,6 +569,8 @@ All $13$ cases end with accepted boxes, $6290$ in total. The smallest boxes come
 
 \subsection{The two other inequalities}
 The inequalities of Proposition~\ref{prop:ends} are sharp in the same places, and the same charts and the same arithmetic prove them. For $G^0$ there are $6432$ boxes, for $G^1$ there are $5518$, and the smallest boxes come from $25$ and $38$ halvings.
+
+The inequality of Proposition~\ref{prop:high} is sharp in the same places too. Its proof uses the same charts and power series, but it is a separate program that works with floating point numbers and is not verified in Lean. It is described in Appendix~\ref{sec:app}.
 
 \section{At most \texorpdfstring{$2d$}{2d} lines}\label{sec:many}
 
@@ -521,7 +721,8 @@ With \eqref{eq:dF} this gives $F'\ge2m\sin t\;U(\alpha,\tau,t)\ge0$ by Lemma~\re
 
 \section{Formal verification}\label{sec:lean}
 
-The accompanying repository \cite{repo} contains a proof in Lean~4 \cite{Lean} with Mathlib \cite{mathlib} of the following statements.
+The accompanying repository \cite{repo} contains a proof in Lean~4 \cite{Lean} with Mathlib \cite{mathlib} of the following statements. 
+All theorems of the introduction and Corollary~\ref{cor:all} are among them, except for Theorem~\ref{thm:low} in dimensions $39\le d\le75$.
 \begin{center}
 \begin{tabular}{ll}
 \toprule
@@ -538,25 +739,172 @@ Lemma~\ref{lem:power} & \texttt{powerScalar}\\
 Theorem~\ref{thm:power} & \texttt{measurePowerBound}, \texttt{measurePowerEquality}\\
 Theorem~\ref{thm:power}, weighted finite sets & \texttt{powerBound}, \texttt{powerEquality}\\
 Corollary~\ref{cor:all} & \texttt{universalBound}, \texttt{measureUniversalBound}\\
-Theorem~\ref{thm:low} & \texttt{measureLowAngleBound}, \texttt{lowAngleBound}\\
-Theorem~\ref{thm:low}, for $K$, with weights & \texttt{measureLowBound}, \texttt{lowBound}\\
+Theorem~\ref{thm:low} for $d\le38$ & \texttt{Sharp.measureAngleBound}, \texttt{Sharp.angleBound}\\
+Theorem~\ref{thm:low} for $d\le38$, for $K$ & \texttt{Sharp.measureBound}, \texttt{Sharp.weightedBound}\\
+Theorem~\ref{thm:low} for $39\le d\le75$ & \emph{not formalized}\\
+Proposition~\ref{prop:high}, Lemmas~\ref{lem:gram}, \ref{lem:lambda} and \ref{lem:matrices} & \emph{not formalized}\\
 Theorem~\ref{thm:many}, for $K$ & \texttt{energyBound}\\
 Theorem~\ref{thm:many}, for angles & \texttt{angleMaximum}, \texttt{angleValue}\\
 Proposition~\ref{prop:T} & \texttt{triple\_scalar}, \texttt{triple}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The files \texttt{Statements.lean}, \texttt{PowerStatements.lean} and \texttt{LowStatements.lean} contain the statements without proofs. The one of Proposition~\ref{prop:three} is in \texttt{ThreeLine.lean}. Those for Theorem~\ref{thm:many} are in the file \texttt{Statements.lean} of the folder \texttt{ManyLines}. Its formal proof is the one by induction. The proof in Section~\ref{sec:chx} is not formalized. The proofs use only the three standard axioms of Lean. The computation of Section~\ref{sec:computer} is part of the formal proof: each of the $18\,240$ boxes is evaluated by the kernel of Lean, which uses its built-in arithmetic for large integers, and not by compiled code. That an accepted box implies the inequality for real numbers, that the charts cover all triples, and that the dropped coefficients are zero is also proved in Lean. The kernel needs between one and two hours on one core for the boxes.
+The files \texttt{Statements.lean}, \texttt{PowerStatements.lean} and \texttt{LowStatements.lean} contain the statements without proofs. The one of Proposition~\ref{prop:three} is in \texttt{ThreeLine.lean}. Those for Theorem~\ref{thm:low} with $d\le38$ and for Theorem~\ref{thm:many} are in the files \texttt{Statements.lean} of the folders \texttt{Sharp} and \texttt{ManyLines}. In \texttt{Sharp} they contain the largest dimension as a parameter, and the theorems are \texttt{MeasureBound 38} and so on. The case $d\le24$ is also proved separately, as \texttt{measureLowBound}. The formal proof of Theorem~\ref{thm:many} is the one by induction. The proof in Section~\ref{sec:chx} is not formalized. The proofs use only the three standard axioms of Lean.
+
+\subsection*{Dimensions 25 to 38}
+For $25\le d\le38$ the formal proof is a variant of the one in Section~\ref{sec:low}. The first row in Table~\ref{tab:rows} is the same. The second one is replaced by a row for $d=38$, in which the function $\sigma$ does not occur. Its numbers are in the file \texttt{Sharp/Kernel.lean}, and Lean proves its inequality for three lines (\texttt{Sharp.top\_holds}). For the mixtures of these two rows the condition on $\Gamma_0$ in Lemma~\ref{lem:matrices} fails. So Lean uses the best weights instead. Let $x_1,\dots,x_N$ be given, and choose $m_i\ge0$ with $\sum m_i=1$ such that $I=\sum m_im_jK_{ij}$ is minimal. Then $\sum_jm_jK_{ij}=I$ for all $i$ with $m_i>0$. Let $\rho(b)=s\,h_0\,D(b)$, with the parameter $s$ of the mixture and $h_0=0.441617$. What is positive semidefinite is the kernel
+\[
+ uu'+\frac{(1-u)(1-u')}n-\frac1d+\Gamma_0(b,c)-\rho(b)\Bigl(c-\frac1d\Bigr)-\rho(c)\Bigl(b-\frac1d\Bigr).
+\]
+The other terms in \eqref{eq:split} are treated as before. So if $m_i>0$, then
+\[
+ \sum_{j,k}m_jm_kG_{x_i}(x_j,x_k)\ge\frac1d+2\Bigl(I-\frac1d\Bigr)\sum_jm_j\rho(K_{ij}).
+\]
+Here $\rho<\frac12$. If $I<\frac1d$, then the right side is more than $I$ for all these~$i$. But by the inequality for three lines the mean of the left side with the weights $m_i$ is at most~$I$. Hence $I\ge\frac1d$, first for the best weights and then for all others.
+
+\subsection*{The computations}
+The computations of Section~\ref{sec:computer} are part of the formal proof, except for the one in Appendix~\ref{sec:app}. There are $6290$ boxes for Proposition~\ref{prop:three}, $11\,950$ for Proposition~\ref{prop:ends} and $13\,493$ for the row for $d=38$. Each of these boxes is evaluated by the kernel of Lean, which uses its built-in arithmetic for large integers, and not by compiled code. That an accepted box implies the inequality for real numbers, that the charts cover all triples, and that the dropped coefficients are zero is also proved in Lean. The kernel needs several hours on one core for all boxes.
+
+The two computations that are not formal are in the folder \texttt{checks} of \cite{repo}: the program \texttt{check.cpp} for Proposition~\ref{prop:high} and \texttt{matrices.py} for Lemma~\ref{lem:matrices}. They run in a few seconds.
 
 \section{Open questions}
 \begin{enumerate}
-\item Is \eqref{eq:cont} true for all probability measures in dimensions $d\ge25$? For $d\le52$ see~\cite{Hornung}. By Theorem~\ref{thm:tight}, a counterexample is not isotropic.
-\item What is in general the largest sum of angles for $N$ lines in $\R^d$ if $d\ge4$, $N>2d$ and $d\nmid N$? Here \eqref{eq:conj} is not sharp, and neither is Theorem~\ref{thm:many}, if the conjecture is true. For large $N$ in dimensions $4\le d\le52$, and for $N\le12$ in $\R^4$, see~\cite{Hornung}.
+\item Is \eqref{eq:cont} true for all probability measures in dimensions $d\ge76$? By Theorem~\ref{thm:tight}, a counterexample is not isotropic.
+\item What is in general the largest sum of angles for $N$ lines in $\R^d$ if $d\ge4$, $N>2d$ and $d\nmid N$? Here \eqref{eq:conj} is not sharp, and neither is Theorem~\ref{thm:many}, if the conjecture is true. For $N\le12$ in $\R^4$, and for large $N$ in dimensions $4\le d\le52$, see~\cite{Hornung}. The argument for large $N$ is stated there for every dimension in which one knows the bound \eqref{eq:cont} and all measures with equality. For $53\le d\le75$ we have only the bound. The list of all measures with equality is missing.
 \item Which measures attain equality in Theorem~\ref{thm:mixed}? They are isotropic: \eqref{eq:strong}, which passes to measures, and \eqref{eq:trace} give $\E D(K(X,Y))=0$ and $\E\ip XY^2=\frac1d$. For finite sets this is part of the formal proof. The strict inequalities in the computation indicate that they are the following. The space $\R^d$ is an orthogonal sum of lines and planes that carry the measure, each part has mass proportional to its dimension, and in each plane the measure on lines is invariant under the quarter turn. We have not formalized this.
 \end{enumerate}
 
 \subsection*{Provenance}
 AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean formalization, searched the literature and wrote the paper. No person has checked the arguments. The literature search was not exhaustive.
+
+\appendix
+\section{The computation for Proposition~\ref{prop:high}}\label{sec:app}
+
+In this appendix $G$ is the kernel of the second row in Table~\ref{tab:rows}, or of any other row, and
+\[
+ Z=a+b+c-G_x(y,z)-G_y(z,x)-G_z(x,y),\qquad a=K(y,z),\quad b=K(x,z),\quad c=K(x,y).
+\]
+We have to show $Z\ge0$. The program is \texttt{check.cpp} in the folder \texttt{checks} of~\cite{repo}. We explain what it does, and why this is a proof. The number $a$ of the row does not occur here except in~$\Gamma_3$, and we write $a_0$ for it.
+
+\subsection{Coordinates}
+If $b=1$, then the value of $G_x(y,z)$ does not depend on $r$ and~$t$. It is $c+\frac f2D(c)$. If $b=0$, then $C_f=\Gamma_3=0$, and the sign of $r$ does not matter. So $Z$ is a continuous function of the three lines, and we may assume that no two of them are equal or perpendicular. By symmetry let $a\le b\le c$. We choose signs with $\ip xy,\ip xz>0$. Let $\epsilon$ be the sign of $\ip yz$. In units of a right angle the sides of the spherical triangle $x,y,z$ are $1-\epsilon a\ge1-b\ge1-c$. The triangle exists if and only if $b+c\le1+\epsilon a$.
+
+Let $\varsigma$ be half of the sum of the three sides, and
+\[
+ \varsigma_1=\varsigma-(1-\epsilon a),\quad\varsigma_2=\varsigma-(1-b),\quad\varsigma_3=\varsigma-(1-c).
+\]
+With $L(v)=\sin\frac{\pi v}2$ and $T(v)=1-\frac4\pi\arctan v$, the half-angle formulas for the angles of the triangle give the values of $t$ at $x$, $y$ and $z$ as
+\begin{equation}\label{eq:half}
+ -T\Biggl(\sqrt{\frac{L(\varsigma)L(\varsigma_1)}{L(\varsigma_2)L(\varsigma_3)}}\Biggr),\qquad
+ \epsilon\,T\Biggl(\sqrt{\frac{L(\varsigma_1)L(\varsigma_3)}{L(\varsigma)L(\varsigma_2)}}\Biggr),\qquad
+ \epsilon\,T\Biggl(\sqrt{\frac{L(\varsigma_1)L(\varsigma_2)}{L(\varsigma)L(\varsigma_3)}}\Biggr),
+\end{equation}
+and $r=L(t)$. The last two values of $T$ are nonnegative. The first number in \eqref{eq:half} is called $t_x$. For $\epsilon=-1$ it is not positive. For $\epsilon=1$ it can have both signs. We replace $\abs{t_x}$ by $\tau t_x$ and show $Z\ge0$ for $\tau=1$ and $\tau=-1$. For $\epsilon=-1$ only $\tau=-1$ is needed.
+
+The remaining absolute values are those of $b-c$ and $1-b-c$, and similarly for the other pairs. The first is $c-b$. We cut the region by the signs of $1-b-c\le1-a-c\le1-a-b$. In the coordinates $(a,b,c)$ let
+\begin{gather*}
+ O=(0,0,0),\quad L_0=(0,0,1),\quad M=(0,\tfrac12,\tfrac12),\quad\Delta=(\tfrac12,\tfrac12,\tfrac12),\\
+ E=(\tfrac13,\tfrac13,\tfrac13),\quad U=(\tfrac13,\tfrac23,\tfrac23),\quad V=(\tfrac12,\tfrac12,1),\quad J=(1,1,1).
+\end{gather*}
+The pieces are the five tetrahedra in Table~\ref{tab:charts}. It also gives the barycentric coordinates of the seven charts as functions of $(x,y,z)$ in the unit cube. (In the rest of the appendix $x,y,z$ are these coordinates.)
+
+\begin{table}[ht]
+\centering
+\caption{The charts}\label{tab:charts}
+\begin{tabular}{cccll}
+\toprule
+$\epsilon$ & chart & vertices & barycentric coordinates & restriction\\
+\midrule
+$+$ & 0 & $L_0,O,M,\Delta$ & $1-x,\ x(1-y),\ xy(1-z),\ xyz$ & $y\le3/4$\\
+$+$ & 1 & $L_0,O,M,\Delta$ & the same & $y\ge3/4$, $z\ge1/4$\\
+$+$ & 2 & $L_0,O,M,\Delta$ & $1-x,\ xy^2(1-z),\ x(1-y^2),\ xy^2z$ & $y\le3/4$\\
+$-$ & 3 & $L_0,O,M,E$ & $1-x,\ xy^2,\ x(1-y^2)(1-z),\ x(1-y^2)z$\\
+$+$ & 4 & $L_0,M,U,\Delta$ & $1-x,\ x(1-y^2)(1-z),\ x(1-y^2)z,\ xy^2$\\
+$+$ & 5 & $L_0,V,U,\Delta$ & $(1-x)(1-z),\ (1-x)z,\ x(1-y^2),\ xy^2$\\
+$+$ & 6 & $J,V,U,\Delta$ & $1-x,\ x(1-z),\ xz(1-y^2),\ xzy^2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Charts 0, 1 and 2 cover their tetrahedron. A point that is in neither of the first two has $y>\frac34$ and $z<\frac14$. So the share of $M$ in the last three barycentric coordinates is more than $\frac9{16}$. In chart~2 this means $1-y^2>\frac9{16}$, and so $y<\frac34$. For $\epsilon=1$ there are two cases for each chart, one for each~$\tau$. So there are $13$ cases.
+
+In every chart $(\varsigma_3,\varsigma_2,\varsigma_1)=(\theta P,\,\theta\xi Q,\,\theta\xi\zeta^2H)$ with functions $P,Q,H$ that are positive on the whole closed chart. Here $\theta=1$ and $\xi=x$ in charts $0$ to $5$, $\theta=x$ and $\xi=z$ in chart~$6$, $\zeta=1$ in charts $0$ and~$1$, and $\zeta=y$ in the others. We write $L(v)=\frac\pi2v\cdot\frac{\sin(\pi v/2)}{\pi v/2}$. Then the factors $\theta$, $\xi$ and $\zeta^2$ can be taken out of the roots in \eqref{eq:half}. What remains under the roots is positive. So $t$ and $r$ are analytic on a neighborhood of the closed chart, and $Z$ is analytic as well, for each~$\tau$.
+
+\subsection{Zeros}\label{sec:zeros}
+We list the places where $Z$ vanishes for every row. We write $\xi$ for a small positive number. First we note
+\begin{equation}\label{eq:ends}
+\begin{gathered}
+ w_f(1)=\tfrac12,\qquad w_f(\xi)=-\tfrac12+(1+f)\xi+O(\xi^2),\qquad w_f(1-\xi)=-w_f(\xi),\\
+ W(0,0)=\textstyle\sum\omega_i=1-g,\qquad\lambda_i(1)=0,\qquad\bp(0)=\bp(1)=\bq(0)=\bq(1)=0 .
+\end{gathered}
+\end{equation}
+
+\emph{Coplanar lines.} In this case $r=t=\pm1$ at each line, and the terms with $1-r^2$, $\abs t-r^2$ and $t-r$ vanish. If $r=1$, then $a=1-\abs{b-c}$, and if $r=-1$, then $a=\abs{1-b-c}$. In both cases
+\[
+ G_x(y,z)=\tfrac12+w_f(a)-\tfrac f2(D(b)+D(c))=a+fD(a)-\tfrac f2(D(b)+D(c)).
+\]
+The sum over the three lines is $a+b+c$. So $Z=0$. If two lines are equal, say $a=b$ and $c=1$, then $G_x(y,z)=G_y(z,x)=a+\frac f2D(a)$ by the remark above, and $G_z(x,y)=1-fD(a)$. So $Z=0$ again.
+
+\emph{A line perpendicular to the others.} Let $b=c=0$. At $x$ we have $\abs t=a$ and $r^2=Q(a)$, and so $G_x(y,z)=Q(a)+(1-g)(a-Q(a))=a-gD(a)$. At $y$ and $z$ one of the two values is $0$, and $r=t=0$. So $G_y(z,x)=G_z(x,y)=\frac g2D(a)$, and $Z=0$.
+
+\emph{Three nearly perpendicular lines.} Let $a,b,c=O(\xi)$. Then $r$, $t$, $C_f$ and $\Gamma_3$ are $O(\xi)$, and $\abs{t}=a+O(\xi^2)$ at~$x$. So $G_x(y,z)=\frac g2(b+c)+(1-g)a+O(\xi^2)$. The sum over the three lines is $a+b+c+O(\xi^2)$, and $Z=O(\xi^2)$. This is for the correct sign $\tau=\epsilon$. If $a=0$, then $t_x=O(\xi^2)$, and it is true for both signs.
+
+\emph{Two nearly equal lines that are nearly perpendicular to the third.} Let $\epsilon=1$, and let $a=b=B\xi$ and $c=1-C\xi$ with fixed $B\ge0$ and $C>0$. (For $\epsilon=-1$ the following is not true in general, and we do not need it.) At $x$ and at $y$ the values are $B\xi$ and $1-C\xi$. There $r$, $t$, $W$, $C_f$ and $\Gamma_3$ are $O(\xi)$, and only the first bracket contributes to first order. It gives $(1+\frac f2)B\xi-\frac g2C\xi$. At the third line both values are $B\xi$, and $r^2=1+O(\xi^2)$, $t=1-C\xi+O(\xi^2)$. There the second bracket is $1-(1+2f)B\xi$, the term with $W$ is $-(1-g)C\xi$, and $C_f=(1+f)B\xi$, up to $O(\xi^2)$. Hence the sum of the three numbers is
+\[
+ (2+f)B\xi-gC\xi+1-fB\xi-(1-g)C\xi=1+2B\xi-C\xi=a+b+c
+\]
+up to $O(\xi^2)$, and $Z=O(\xi^2)$. This is true for both signs $\tau$, as $W$ and $t$ are $O(\xi)$ at~$x$.
+
+\emph{Three nearly equal lines.} Consider chart 6 with $\tau=-1$ and $z=1$. There
+\[
+ 1-a=\tfrac23x+O(xy^2),\qquad1-b=1-c=\tfrac13x+O(xy^2).
+\]
+We claim that the coefficient of $xy$ in $Z$ is zero. At $y=0$ the lines are coplanar and $r=\pm1$. So $a,b,c$ and the three $r=\sin\frac{\pi t}2$ have the $y$-derivative~$0$ there, and only the terms $W\abs t$ and $\Gamma_3t$ can contribute. But $W=O(x^2)$, because all $\lambda_i$ are $O(x)$. And $\Gamma_3=a_0\cS+O(x^2)=\frac{a_0}3x+O(x^2)$ for each of the three pairs. For $x\to0$ we have $P=Q=\frac13$ and $H=\frac14$ at $y=0$, and by \eqref{eq:half} the $y$-derivatives of the three $t$ have the ratio $2:-1:-1$. Their sum is~$0$, and this proves the claim.
+
+These facts give the following exact zeros.
+\begin{enumerate}
+\item In all charts $Z$ is divisible by $x$, and in chart $6$ also by~$z$, because $c=1$ and $a=b$ for $x=0$, and also for $z=0$ in chart~$6$.
+\item In charts $0$ and~$1$ it is divisible by $y$, and in chart $3$ by $1-y$, because $a=b=0$ there. In charts $2$ to $6$ it is divisible by $y$ for $\tau=-1$, because $\varsigma_1=0$ and the lines are coplanar for $y=0$.
+\item The quotient of $Z$ by the factor $y$ or $1-y$ in (ii) vanishes at the point $O$, that is, at $x=1,y=0$ in chart $0$ and at $x=1,y=1$ in chart~$3$. For $\tau=-1$ this holds in chart $0$ only if also $z=0$, which means $a=0$.
+\item The quotient of $Z$ by $x$ vanishes at $L_0$ in the direction $a=b$. This is $x=0,z=1$ in charts $0$ and~$1$, $x=0,y=1$ in chart~$4$, and $x=0,y=1,z=0$ in chart~$5$. In charts $0$ and $1$ this remains true after division by~$y$.
+\item In chart $6$ with $\tau=-1$ the quotient $Z/(xyz)$ vanishes at $x=y=0$, $z=1$.
+\end{enumerate}
+
+\subsection{The boxes}
+A chart is divided into boxes by halving. On a box, $Z$ is written as a power series in three variables. If the box has a side on the face $0$ or $1$ of the cube, the variable is the distance from this face, divided by the side length, and it is in $[0,1]$. Otherwise it is measured from the center, and it is in $[-1,1]$. All functions are represented by a polynomial of degree at most $4$ and a number $e$ that is an upper bound for the sum of the absolute errors of all coefficients, including those of degree more than~$4$. This norm is submultiplicative.
+
+The coefficients that are zero by (i) and (ii) are removed, and the known factors are divided out. The true coefficients are zero, so the bound $e$ stays valid. If the box contains one of the points or edges in (iii)--(v), then the terms that do not contain any of the variables that vanish there are removed too. The others are put into groups, one for each of these variables, and this variable is divided out. In each group the constant term minus the absolute values of all terms that can be negative has to be more than~$e$. Terms with a positive coefficient can only be negative if they contain an odd power of a variable that is measured from the center. If this test succeeds for all groups, then $Z\ge0$ on the box. The box is closed, and so no neighborhood of a zero is left out. In chart $6$ with $\tau=1$ a box is also accepted if $L(\varsigma_2)L(\varsigma_3)>L(\varsigma)L(\varsigma_1)$ on it. By \eqref{eq:half} then $t_x<0$, and $\tau=1$ is not needed. If a box is not accepted, it is halved. Any choice of the side is allowed. The program chooses the one that costs the lower bound most.
+
+The error bounds for the elementary functions are as follows. Let $m$ be the constant term of the argument and $\varrho$ the norm of the rest, including its error. For the root and the inverse root with $q=\varrho/m<1$ the terms of degree more than $4$ are at most $q^5/(1-q)$ times the value at~$m$, as the binomial coefficients are at most $1$ in absolute value. For $\sin v$ and $\frac{\sin v}v$ they are at most $\frac{\varrho^5}{5!\,(1-\varrho/6)}$, because all derivatives are at most~$1$. For $\arctan$ they are at most $\frac{\varrho^5}{5(1-\varrho)}$, because its Taylor coefficient of degree $j$ at a real point is at most $\frac1j$. If a condition such as $q<1$ is not satisfied, the box is halved. The function $\sigma=\delta\bigl(1-\delta(1+\delta)/(b(1-b)+\delta(1+\delta))\bigr)$ is computed from this formula, whose denominator is at least~$0.03$.
+
+\subsection{Rounding}
+The program uses double precision (IEEE 754) with rounding to nearest, for the four operations and square roots. It uses no library for other functions. The program halves a box only if all its sides are at least $2^{-40}$. So all corners and centers are exact. One rounding changes a number by a relative error of at most $1.12\cdot10^{-16}$. The margins are the following.
+\begin{enumerate}
+\item A polynomial has $35$ coefficients. For sums and for products with a number, $2\cdot10^{-15}$ times the norm of the result is added to~$e$. For products of polynomials with the norms $p$ and $p'$, $10^{-14}pp'$ is added. Here a coefficient is a sum of at most $35$ products. All computed bounds are multiplied by $1+10^{-12}$, and $10^{-270}$ is added to them for underflow.
+\item The constants $\frac\pi2$, $\frac4\pi$ and $\frac13$ have explicit errors. All other constants are computed with at most four operations, and get the relative error $2\cdot10^{-15}$.
+\item The Taylor coefficients of $\sin v$ and $\frac{\sin v}v$ at $m$ with $\abs m\le4$ are computed from $33$ terms of their series at~$0$. The remainder is below $10^{-15}$, and $5\cdot10^{-14}$ times the sum of the absolute values is added for rounding.
+\item For $\arctan m$ with $0\le m<5$ the argument is halved twice with $v\mapsto v/(1+\sqrt{1+v^2})$. Then it is less than $0.36$, and $21$ terms of the alternating series are used. The error is less than $10^{-13}$. The other Taylor coefficients come from $(1+v^2)\arctan'v=1$.
+\item In the last comparison $10^{-12}$ times the norm of $Z$ is added to~$e$.
+\end{enumerate}
+Invalid operations, overflow and divisions by zero are detected, and then the program fails.
+
+\subsection{Result}
+All $13$ cases end with accepted boxes. There are $69\,675$ boxes, and none of them needs more than $32$ halvings. The numbers for the single cases are in Table~\ref{tab:boxes}. This proves Proposition~\ref{prop:high}. The computation takes about ten seconds.
+
+\begin{table}[ht]
+\centering
+\caption{Accepted boxes for $d=75$}\label{tab:boxes}
+\begin{tabular}{lrrrrrrr}
+\toprule
+chart & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+$\tau=-1$ & 12\,695 & 1\,536 & 3\,477 & 12\,575 & 4\,222 & 3\,115 & 7\,813\\
+$\tau=1$ & 9\,049 & 1\,515 & 2\,211 & & 7\,803 & 2\,914 & 750\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two tests are not steps of the proof. The program compares every coefficient that it removes with its error bound, also on small boxes at all faces, edges and corners, and it fails if one of them is not zero within this bound. And it accepts the first row in Table~\ref{tab:rows}, for which Lean proves the inequality.
 
 \begin{thebibliography}{99}
 \bibitem{BV} C. Bachoc and F. Vallentin, New upper bounds for kissing numbers from semidefinite programming, \emph{J. Amer. Math. Soc.} 21 (2008), 909--924, \href{https://arxiv.org/abs/math/0608426}{arXiv:math/0608426}.
@@ -566,11 +914,13 @@ AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean 
 \bibitem{Duncan} D. Duncan, \emph{A dimension-free bound for powers of the projective angle}, December 2026, \href{https://doi.org/10.5281/zenodo.24961768}{doi:10.5281/zenodo.24961768}.
 \bibitem{Eriksson2} L. Eriksson, \emph{Sharp powers of the angle between lines}, AIRR working paper ARR-2026-6E1E6B75NP88BT5V, version~1, December 21, 2026, \url{https://airr.science/papers/ARR-2026-6E1E6B75NP88BT5V/versions/v1/}.
 \bibitem{Eriksson} L. Eriksson, \emph{The Fejes T\'oth angle sum through nine lines}, AIRR working paper ARR-2026-6KWSA3PP4Q8SGSWY, version~1, December 22, 2026, \url{https://airr.science/papers/ARR-2026-6KWSA3PP4Q8SGSWY/versions/v1/}.
+\bibitem{Eriksson3} L. Eriksson, \emph{A three-point bound for Fejes T\'oth's 1959 sum-of-angles conjecture and the limits of two-point methods}, AIRR working paper ARR-2026-0NK985HG78804VR4, version~1, December 24, 2026, \url{https://airr.science/papers/ARR-2026-0NK985HG78804VR4/versions/v1/}.
 \bibitem{FT} L. Fejes T\'oth, \"Uber eine Punktverteilung auf der Kugel, \emph{Acta Math. Acad. Sci. Hungar.} 10 (1959), 13--19.
 \bibitem{FVZ} F. Fodor, V. V\'igh and T. Zarn\'ocz, On the angle sum of lines, \emph{Arch. Math. (Basel)} 106 (2016), 91--100.
+\bibitem{Fujita} S. Fujita, \emph{The higher-dimensional Fejes T\'oth angle-sum conjecture for $m+1$ and $m+2$ lines via geodesic concavity and hyperbolic Gauss--Bonnet}, figshare, December 21, 2026, \href{https://doi.org/10.6084/m9.figshare.35453830}{doi:10.6084/m9.figshare.35453830}.
 \bibitem{GP} A. Glazyrin and J. Park, Repeated minimizers of $p$-frame energies, \emph{SIAM J. Discrete Math.} 34 (2020), 2411--2423, \href{https://arxiv.org/abs/1901.06096}{arXiv:1901.06096}.
 \bibitem{GL} D. V. Gorbachev and D. R. Lepetkov, Refinement of the mean angle estimation in the Fejes T\'oth problem, \emph{Chebyshevskii Sb.} 23 (2022), no.~3, 245--248 (in Russian), \href{https://doi.org/10.22405/2226-8383-2022-23-3-245-248}{doi:10.22405/2226-8383-2022-23-3-245-248}.
-\bibitem{Hornung} V. Hornung, \emph{Sums of angles between lines}, version 1.0.0, December 24, 2026, \url{https://github.com/muhuuh/fejes-toth-angle-sums}, \href{https://doi.org/10.5281/zenodo.25591957}{doi:10.5281/zenodo.25591957}.
+\bibitem{Hornung} V. Hornung, \emph{Sums of angles between lines: Fejes T\'oth's conjecture for all but finitely many numbers of lines in each of the dimensions $4$ to $52$}, version 1.0.0, December 24, 2026, \url{https://github.com/muhuuh/fejes-toth-angle-sums}, \href{https://doi.org/10.5281/zenodo.25591957}{doi:10.5281/zenodo.25591957}.
 \bibitem{LM1} T. Lim and R. J. McCann, On Fejes T\'oth's conjectured maximizer for the sum of angles between lines, \emph{Appl. Math. Optim.} 84 (2021), 3217--3227, \href{https://arxiv.org/abs/2007.08698}{arXiv:2007.08698}.
 \bibitem{LM2} T. Lim and R. J. McCann, Maximizing expected powers of the angle between pairs of points in projective space, \emph{Probab. Theory Related Fields} 184 (2022), 1197--1214, \href{https://arxiv.org/abs/2007.13052}{arXiv:2007.13052}.
 \bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381.

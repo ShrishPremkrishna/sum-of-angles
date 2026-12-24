@@ -1,0 +1,4 @@
+# The two rows of Section 4.3 of the paper, one per line, for d = 24 and d = 75.
+# d  f  delta  a  X11 X12 X13 X22 X23 X33  R11 R12 R13 R22 R23 R33  number of weights  then k1 k2 k3 omega for each weight; the last omega is not written, it is 1-g minus the others, g = 2f/(d-2)
+24 9/10 0.03 0.6251 -908/275 0 0 0 0 0 0 0 0 -0.14805 0 0 1 0.55 0 0
+75 1.05 0.03 0.478563 -5.239537 -0.074835 1.312878 -0.007106 0.216453 -1.136105 1340.941017 -327.192895 -454.317627 80.191561 104.162222 209.577317 3 -0.844375 -0.068331 1.0 0.058812 0.635535 -0.016954 1.0 0.394186 1.0 -0.058485 -1.532461
