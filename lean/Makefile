@@ -13,7 +13,7 @@ all: $(SOURCES:%.lean=$(OUT)/%.olean)
 $(OUT)/%.olean: %.lean
 	@test -n "$(LEAN_PACKAGE_DIR)" || { echo "set LEAN_PACKAGE_DIR"; exit 1; }
 	@mkdir -p $(@D)
-	@LEAN_PATH="$(OUT):$(LIBS)" "$(LEAN)" "+$$(cat lean-toolchain)" $(FLAGS) -o $@.tmp $< && mv $@.tmp $@
+	@LEAN_PATH="$(OUT):$(LIBS)" "$(LEAN)" "+$$(cat lean-toolchain)" $(FLAGS) -o $@ $<
 	@echo "built $*"
 
 # Every import of a file of this project is a dependency.

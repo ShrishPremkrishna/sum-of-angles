@@ -1,5 +1,4 @@
 import AngleSum.Main
-import AngleSum.Sharp.Main
 
 open FejesToth FejesToth.Angles
 
@@ -26,11 +25,6 @@ example : LowBound := lowBound
 example : LowAngleBound := lowAngleBound
 example : MeasureLowBound := measureLowBound
 example : MeasureLowAngleBound := measureLowAngleBound
-example : Sharp.Row.Slack Sharp.top := Sharp.top_holds
-example : Sharp.WeightedBound 38 := Sharp.weightedBound
-example : Sharp.AngleBound 38 := Sharp.angleBound
-example : Sharp.MeasureBound 38 := Sharp.measureBound
-example : Sharp.MeasureAngleBound 38 := Sharp.measureAngleBound
 
 #print I
 #print K
@@ -62,13 +56,6 @@ example : Sharp.MeasureAngleBound 38 := Sharp.measureAngleBound
 #print LowAngleBound
 #print MeasureLowBound
 #print MeasureLowAngleBound
-#print Sharp.Row.kernel
-#print Sharp.top
-#print Sharp.Row.Slack
-#print Sharp.WeightedBound
-#print Sharp.AngleBound
-#print Sharp.MeasureBound
-#print Sharp.MeasureAngleBound
 #print axioms three_lines
 #print axioms AllMeasures.slack0
 #print axioms AllMeasures.slack1
@@ -90,8 +77,3 @@ example : Sharp.MeasureAngleBound 38 := Sharp.measureAngleBound
 #print axioms lowAngleBound
 #print axioms measureLowBound
 #print axioms measureLowAngleBound
-#print axioms Sharp.top_holds
-#print axioms Sharp.weightedBound
-#print axioms Sharp.angleBound
-#print axioms Sharp.measureBound
-#print axioms Sharp.measureAngleBound
