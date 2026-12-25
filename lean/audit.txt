@@ -159,6 +159,108 @@ def FejesToth.Angles.MeasureLowAngleBound : Prop :=
       ∀ (μ : MeasureTheory.Measure (Sphere d)),
         MeasureTheory.IsProbabilityMeasure μ →
           ∫ (x : Sphere d), ∫ (y : Sphere d), Real.arccos |inner ℝ ↑x ↑y| ∂μ ∂μ ≤ Real.pi / 2 * (1 - 1 / ↑d)
+def FejesToth.Sharp.Row.kernel : Sharp.Row → ℝ → ℝ → ℝ → ℝ :=
+fun p b c r =>
+  have t := Real.arcsin r / h;
+  (1 - r ^ 2) * p.E b c +
+        r ^ 2 * (1 / 2 + (AllMeasures.S p.f b c + AllMeasures.P p.f b c) / 2 - p.f / 2 * (D b + D c)) +
+      p.W b c * (|t| - r ^ 2) +
+    (AllMeasures.C p.f b c * r + p.R b c * (t - r))
+def FejesToth.Sharp.top : Sharp.Row :=
+{ f := 43 / 50, g := 43 / 900, A := -2187967 / 5062500, k1 := 486164 / 1000000, k2 := 249114 / 1000000,
+  a := 120048 / 1000000, x1 := 3581 / 1000000, x2 := 338 / 1000000, r0 := 685039934 / 1000000,
+  r1 := -179835017 / 1000000, r2 := 47211151 / 1000000 }
+def FejesToth.Sharp.Row.Slack : Sharp.Row → Prop :=
+fun p =>
+  ∀ (x y z : ℝ),
+    |x| ≤ 1 → |y| ≤ 1 → |z| ≤ 1 → 0 ≤ gram x y z → p.pivot x y z + p.pivot y z x + p.pivot z x y ≤ K x + K y + K z
+def FejesToth.Sharp.WeightedBound : ℕ → Prop :=
+fun top =>
+  ∀ {d N : ℕ},
+    0 < d →
+      d ≤ top →
+        ∀ (x : Fin N → Space d),
+          (∀ (i : Fin N), ‖x i‖ = 1) →
+            ∀ (m : Fin N → ℝ),
+              (∀ (i : Fin N), 0 ≤ m i) → (∑ i, m i) ^ 2 / ↑d ≤ ∑ i, ∑ j, m i * m j * K (inner ℝ (x i) (x j))
+def FejesToth.Sharp.AngleBound : ℕ → Prop :=
+fun top =>
+  ∀ {d N : ℕ},
+    0 < d →
+      d ≤ top →
+        ∀ (x : Fin N → Space d),
+          (∀ (i : Fin N), ‖x i‖ = 1) →
+            ∑ i, ∑ j, Real.arccos |inner ℝ (x i) (x j)| ≤ Real.pi / 2 * (↑N ^ 2 - ↑N ^ 2 / ↑d)
+def FejesToth.Sharp.MeasureBound : ℕ → Prop :=
+fun top =>
+  ∀ {d : ℕ},
+    0 < d →
+      d ≤ top →
+        ∀ (μ : MeasureTheory.Measure (Sphere d)),
+          MeasureTheory.IsProbabilityMeasure μ → 1 / ↑d ≤ ∫ (x : Sphere d), ∫ (y : Sphere d), K (inner ℝ ↑x ↑y) ∂μ ∂μ
+def FejesToth.Sharp.MeasureAngleBound : ℕ → Prop :=
+fun top =>
+  ∀ {d : ℕ},
+    0 < d →
+      d ≤ top →
+        ∀ (μ : MeasureTheory.Measure (Sphere d)),
+          MeasureTheory.IsProbabilityMeasure μ →
+            ∫ (x : Sphere d), ∫ (y : Sphere d), Real.arccos |inner ℝ ↑x ↑y| ∂μ ∂μ ≤ Real.pi / 2 * (1 - 1 / ↑d)
+def FejesToth.Bent.V : ℝ → ℝ :=
+fun b => 3 / 100 * (1 - 618 / 625 * (√(32 * Sharp.q b + 618 / 625))⁻¹ ^ 2)
+def FejesToth.Bent.U : ℝ → ℝ :=
+fun b => (1 - 2 * b) * Bent.V b
+def FejesToth.Bent.form : (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun F₁ F₂ F₃ m11 m12 m13 m22 m23 m33 b c =>
+  m11 * (F₁ b * F₁ c) + m12 * (F₁ b * F₂ c + F₂ b * F₁ c) + m13 * (F₁ b * F₃ c + F₃ b * F₁ c) + m22 * (F₂ b * F₂ c) +
+      m23 * (F₂ b * F₃ c + F₃ b * F₂ c) +
+    m33 * (F₃ b * F₃ c)
+def FejesToth.Bent.Row.E : Bent.Row → ℝ → ℝ → ℝ :=
+fun p b c =>
+  b * c + p.g / 2 * (D b + D c) + (p.f - p.g) / 2 * (b * D c + c * D b) + p.A * (D b * D c) -
+    Bent.form D Sharp.G Bent.U 0 p.x12 p.x13 p.x22 p.x23 p.x33 b c
+def FejesToth.Bent.Row.W : Bent.Row → ℝ → ℝ → ℝ :=
+fun p b c =>
+  (1 - p.g) * ((1 - b) * (1 - c)) - p.w1 * ((1 - b) * D c + D b * (1 - c)) -
+        p.w2 * ((1 - b) * Sharp.G c + Sharp.G b * (1 - c)) -
+      p.w3 * ((1 - b) * Bent.U c + Bent.U b * (1 - c)) +
+    Bent.form D Sharp.G Bent.U p.w11 p.w12 p.w13 p.w22 p.w23 p.w33 b c
+def FejesToth.Bent.Row.R : Bent.Row → ℝ → ℝ → ℝ :=
+fun p b c => p.a * Sharp.S0 b c + Bent.form Sharp.q Sharp.s Bent.V p.r11 p.r12 p.r13 p.r22 p.r23 p.r33 b c
+def FejesToth.Bent.Row.kernel : Bent.Row → ℝ → ℝ → ℝ → ℝ :=
+fun p b c r =>
+  have t := Real.arcsin r / h;
+  (1 - r ^ 2) * p.E b c +
+        r ^ 2 * (1 / 2 + (AllMeasures.S p.f b c + AllMeasures.P p.f b c) / 2 - p.f / 2 * (D b + D c)) +
+      p.W b c * (|t| - r ^ 2) +
+    (AllMeasures.C p.f b c * r + p.R b c * (t - r))
+def FejesToth.Bent.o1 : ℝ :=
+58812 / 1000000
+def FejesToth.Bent.o2 : ℝ :=
+394186 / 1000000
+def FejesToth.Bent.o3 : ℝ :=
+18915573 / 36500000
+def FejesToth.Bent.top : Bent.Row :=
+{ f := 21 / 20, g := 21 / 730, A := 204299503 / 333062500,
+  w1 := Bent.o1 * (-844375 / 1000000) + Bent.o2 * (635535 / 1000000) + Bent.o3,
+  w2 := Bent.o1 * (-68331 / 1000000) + Bent.o2 * (-16954 / 1000000) + Bent.o3 * (-58485 / 1000000),
+  w3 := Bent.o1 + Bent.o2 + Bent.o3 * (-1532461 / 1000000),
+  w11 := Bent.o1 * (-844375 / 1000000) ^ 2 + Bent.o2 * (635535 / 1000000) ^ 2 + Bent.o3,
+  w12 :=
+    Bent.o1 * (-844375 / 1000000) * (-68331 / 1000000) + Bent.o2 * (635535 / 1000000) * (-16954 / 1000000) +
+      Bent.o3 * (-58485 / 1000000),
+  w13 := Bent.o1 * (-844375 / 1000000) + Bent.o2 * (635535 / 1000000) + Bent.o3 * (-1532461 / 1000000),
+  w22 := Bent.o1 * (-68331 / 1000000) ^ 2 + Bent.o2 * (-16954 / 1000000) ^ 2 + Bent.o3 * (-58485 / 1000000) ^ 2,
+  w23 :=
+    Bent.o1 * (-68331 / 1000000) + Bent.o2 * (-16954 / 1000000) + Bent.o3 * (-58485 / 1000000) * (-1532461 / 1000000),
+  w33 := Bent.o1 + Bent.o2 + Bent.o3 * (-1532461 / 1000000) ^ 2, x12 := -74835 / 1000000, x13 := 1312878 / 1000000,
+  x22 := -7106 / 1000000, x23 := 216453 / 1000000, x33 := -1136105 / 1000000, a := 478563 / 1000000,
+  r11 := 1340941017 / 1000000, r12 := -327192895 / 1000000, r13 := -454317627 / 1000000, r22 := 80191561 / 1000000,
+  r23 := 104162222 / 1000000, r33 := 209577317 / 1000000 }
+def FejesToth.Bent.Row.Slack : Bent.Row → Prop :=
+fun p =>
+  ∀ (x y z : ℝ),
+    |x| ≤ 1 → |y| ≤ 1 → |z| ≤ 1 → 0 ≤ gram x y z → p.pivot x y z + p.pivot y z x + p.pivot z x y ≤ K x + K y + K z
 'FejesToth.three_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FejesToth.AllMeasures.slack0' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FejesToth.AllMeasures.slack1' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -180,3 +282,13 @@ def FejesToth.Angles.MeasureLowAngleBound : Prop :=
 'FejesToth.Angles.lowAngleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FejesToth.Angles.measureLowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FejesToth.Angles.measureLowAngleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Sharp.top_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Sharp.weightedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Sharp.angleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Sharp.measureBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Sharp.measureAngleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Bent.top_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Bent.weightedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Bent.angleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Bent.measureBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FejesToth.Bent.measureAngleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
